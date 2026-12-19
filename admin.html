@@ -1,0 +1,33 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BravKilo Admin</title><style>body{font-family:system-ui;margin:0;background:#fff7e8;color:#17201b}main{max-width:1100px;margin:auto;padding:24px}
+.card{background:#fff;border:1px solid #dfe8df;border-radius:18px;padding:18px;margin:14px 0}button{background:#087f5b;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}
+button.danger{background:#b91c1c}input{width:100%;padding:12px;border:1px solid #cbd8cd;border-radius:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.mut{color:#5c6b62}</style></head>
+<body><main><h1>BravKilo — Admin</h1><p class="mut">Accès réservé à direction@bravdaf.com, connexion par lien magique. Publication immédiate, suppression en cas d’abus.</p>
+<div id="login" class="card"><label>Courriel admin</label><input id="email" value="direction@bravdaf.com"><p><button onclick="login()">Recevoir mon lien de connexion</button></p><p id="msg"></p></div>
+<div id="panel" style="display:none"><p id="who"></p><button onclick="loadAll()">Actualiser</button> <button onclick="logout()">Se déconnecter</button>
+<h2>Voyageurs</h2><div id="trips" class="grid"></div><h2>Demandes expéditeurs</h2><div id="requests" class="grid"></div>
+<h2>Réservations</h2><div id="bookings" class="grid"></div><h2>Contacts privés</h2><div id="contacts" class="grid"></div></div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+var sb=window.supabase.createClient("https://pfpjeouewvuvfaedoafx.supabase.co","sb_publishable_vvBk57JKujLiuS8TNt0plw_m5-ubQjQ");
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+async function login(){var e=document.getElementById("email").value.trim();
+ if(e!=="direction@bravdaf.com"){document.getElementById("msg").textContent="Courriel admin seulement.";return}
+ var r=await sb.auth.signInWithOtp({email:e,options:{emailRedirectTo:location.origin+location.pathname}});
+ document.getElementById("msg").textContent=r.error?r.error.message:"Lien envoyé."}
+async function logout(){await sb.auth.signOut();location.reload()}
+async function init(){var r=await sb.auth.getUser(),u=r.data.user;
+ if(u&&u.email==="direction@bravdaf.com"){document.getElementById("login").style.display="none";
+ document.getElementById("panel").style.display="block";document.getElementById("who").textContent="Connecté : "+u.email;loadAll()}
+ else if(u)document.getElementById("msg").textContent="Compte non autorisé : "+u.email}
+function card(x,table,title){return '<article class="card"><h3>'+esc(title)+'</h3><pre style="white-space:pre-wrap">'+esc(JSON.stringify(x,null,1))+'</pre><button class="danger" onclick="del(\''+table+'\',\''+x.id+'\')">Supprimer</button></article>'}
+async function loadAll(){var t=await sb.from("bravkilo_trips").select("*").order("created_at",{ascending:false});
+ var r=await sb.from("bravkilo_requests").select("*").order("created_at",{ascending:false});
+ var b=await sb.from("bravkilo_bookings").select("*").order("created_at",{ascending:false});
+ var c=await sb.from("bravkilo_contacts").select("*").order("created_at",{ascending:false});
+ document.getElementById("trips").innerHTML=(t.data||[]).map(function(x){return card(x,"bravkilo_trips",x.from_city+" → "+x.to_city)}).join("")||"Aucun";
+ document.getElementById("requests").innerHTML=(r.data||[]).map(function(x){return card(x,"bravkilo_requests",x.from_city+" → "+x.to_city)}).join("")||"Aucune";
+ document.getElementById("bookings").innerHTML=(b.data||[]).map(function(x){return card(x,"bravkilo_bookings",x.code+" · "+x.status)}).join("")||"Aucune";
+ document.getElementById("contacts").innerHTML=(c.data||[]).map(function(x){return card(x,"bravkilo_contacts",x.listing_type)}).join("")||"Aucun"}
+async function del(table,id){if(confirm("Supprimer définitivement ?")){await sb.from(table).delete().eq("id",id);loadAll()}}
+init();
+</script></body></html>
