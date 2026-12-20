@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="logo.png"><link rel="apple-touch-icon" href="logo.png">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="logo.png"><meta name="theme-color" content="#087f5b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="BravKilo">
 <title>BravKilo — Kilos voyageurs Canada ↔ Afrique</title><meta name="description" content="Voyageurs Canada vers Afrique et Afrique vers Canada avec kilos disponibles, courrier et colis express inspectés dans les deux sens.">
 <style>
 :root{--ink:#17201b;--green:#087f5b;--lime:#b7e26b;--sand:#fff7e8;--card:#fff;--mut:#5c6b62;--line:#dfe8df;--warn:#8a4b00}
@@ -21,7 +21,7 @@ footer{background:#10231b;color:#fff;padding:34px 18px}footer div{max-width:1120
 <div class="hero"><span class="badge" data-i="badge">Canada ↔ Afrique, tous pays, dans les deux sens</span>
 <h1 data-i="h1">Qui a des kilos pour l’Afrique ou pour le Canada ?</h1>
 <p data-i="intro">Courrier et colis express dans les deux sens, Canada → Afrique et Afrique → Canada. Voyageurs avec kilos disponibles, expéditeurs avec colis express : publication immédiate, contact masqué jusqu’à réservation confirmée, colis toujours inspecté avant fermeture.</p>
-<p><a class="btn" href="#publier" data-i="publish">Publier une annonce</a> <a class="btn alt" href="#annonces" data-i="search">Chercher des kilos</a></p></div>
+<p><a class="btn" href="#publier" data-i="publish">Publier une annonce</a> <a class="btn alt" href="#annonces" data-i="search">Chercher des kilos</a></p><p id="pwaInstallBox" hidden><button id="pwaInstallBtn" type="button" data-i="installapp">Installer l’application</button> <span id="pwaIosHelp" class="mut" hidden data-i="iosinstall">Sur iPhone (Safari) : touchez Partager, puis « Sur l’écran d’accueil ».</span></p></div>
 <main>
 <section class="alert"><strong data-i="gold">Règle d’or :</strong> <span data-i="goldt">un voyageur ne transporte jamais un colis fermé non inspecté. Contenu détaillé, ouverture devant le voyageur, pesée, photo, puis fermeture ensemble. Articles interdits ou illégaux refusés.</span></section>
 
@@ -136,7 +136,7 @@ var SB_URL="https://pfpjeouewvuvfaedoafx.supabase.co";
 var SB_KEY="sb_publishable_vvBk57JKujLiuS8TNt0plw_m5-ubQjQ";
 var sb=window.supabase.createClient(SB_URL,SB_KEY);
 var user=null,trips=[],requests=[],selected=null,lang="fr";
-var EN={listings:"Listings",account:"My account",badge:"Canada ↔ Africa, all countries, both ways",h1:"Who has kilos for Africa or for Canada?",intro:"Courier and express parcels both ways, Canada → Africa and Africa → Canada. Travellers with spare kilos, senders with express parcels: instant publishing, masked contact until a confirmed booking, parcels always inspected before closing.",publish:"Publish a listing",search:"Find kilos",gold:"Golden rule:",goldt:"a traveller never carries a sealed, uninspected parcel. Detailed contents, opened in front of the traveller, weighed, photographed, then closed together. Prohibited or illegal items refused.",how:"How it works",s1:"Publish",s1t:"Travellers list kilos, route and price. Senders publish their request and detailed contents.",s2:"Book",s2t:"Book inside BravKilo. Phone and email stay masked until the listing owner confirms.",s3:"Inspect and deliver",s3t:"Mandatory inspection, booking code, receiver identity checked in person, never published.",acct:"Magic-link sign-in, no password. No ID document photo, full ID number, home address or exact location is requested or published; optional giver/receiver ID reference is type + last 4 only, confidential.",email:"Email",display:"Display name",side:"Side",magic:"Email me my sign-in link",logout:"Sign out",mybook:"My bookings",pricing:"Pricing and subscription",monthfree:"free month",subt:"Then $2.50 Canada side / $1.50 Africa side. Subscription payment is in preparation, not yet active.",comt:"BravdAF commission on the parcel price, shown before booking: total, commission and traveller net.",range:"Price/kg range",ranget:"Proportional to the airline extra-bag price, with dated source, floor and ceiling. Without a source, price confirmed by a human.",bag:"Extra-bag price ($)",from:"Departure city",dest:"Arrival country or city",direction:"Direction",alldir:"Both directions",caaf:"Canada → Africa",afca:"Africa → Canada",trips:"Travellers — kilos available",requests:"Senders — parcel requests",iamtrav:"I travel, I have kilos",iamsend:"I send a parcel",fromair:"Departure airport",country:"Arrival country",city:"Arrival city",depart:"Departure date",arrive:"Expected arrival date",kg:"Kilos available",ppk:"Price per kilo ($)",airline:"Airline",srcdate:"Bag-price source date",phone:"Private phone, masked",cats:"Accepted / refused categories",pubnow:"Publish immediately",wanted:"Desired date",kgneed:"Kilos needed",budget:"Budget per kilo ($)",value:"Declared value ($)",contents:"Detailed contents, item by item",cats2:"Category",book:"Book",kgbook:"Kilos to book",ack:"I accept inspection and opening the parcel in front of the traveller. No prohibited items.",confirmbook:"Send booking request",safety:"Safety and privacy",safe1:"Never ID documents, home address or exact location in public.",safe2:"Phone and email masked until a confirmed booking.",safe3:"Approximate city or area only.",safe4:"The traveller may refuse any item, even after booking, if contents differ.",safe5:"Customs: possible duties and taxes by arrival country, agreed before handover.",recv:"Kilo receiver — confidential, never public",recvt:"Receiver name, phone and city: visible only to you, the other party after a confirmed booking, and the BravdAF admin in case of theft, loss or dispute (access logged).",recvname:"Receiver full name",recvphone:"Receiver phone",recvcity:"Receiver city",recvid:"ID reference (optional, type + last 4 only)",recvconsent:"The receiver consents to this confidential information being used for delivery and in case of theft, loss or dispute.",safe6:"Giver/sender and receiver: confidential information, never public; admin only in case of theft, loss or dispute, access logged. ID reference: type + last 4 characters only, never a photo or full number.",donor:"Kilo giver / sender — confidential, never public",donort:"Giver/sender name, phone and city: visible only to you, the other party after a confirmed booking, and the BravdAF admin in case of theft, loss or dispute (access logged).",donorname:"Giver/sender full name",donorphone:"Giver/sender phone",donorcity:"Giver/sender city",donorid:"ID reference (optional, type + last 4 only)",donorconsent:"The giver/sender consents to this confidential information being used for delivery and in case of theft, loss or dispute.",foot:"A BravdAF Inc. product. Canada ↔ Africa, all countries, both ways."};
+var EN={listings:"Listings",account:"My account",badge:"Canada ↔ Africa, all countries, both ways",h1:"Who has kilos for Africa or for Canada?",intro:"Courier and express parcels both ways, Canada → Africa and Africa → Canada. Travellers with spare kilos, senders with express parcels: instant publishing, masked contact until a confirmed booking, parcels always inspected before closing.",publish:"Publish a listing",search:"Find kilos",gold:"Golden rule:",goldt:"a traveller never carries a sealed, uninspected parcel. Detailed contents, opened in front of the traveller, weighed, photographed, then closed together. Prohibited or illegal items refused.",how:"How it works",s1:"Publish",s1t:"Travellers list kilos, route and price. Senders publish their request and detailed contents.",s2:"Book",s2t:"Book inside BravKilo. Phone and email stay masked until the listing owner confirms.",s3:"Inspect and deliver",s3t:"Mandatory inspection, booking code, receiver identity checked in person, never published.",acct:"Magic-link sign-in, no password. No ID document photo, full ID number, home address or exact location is requested or published; optional giver/receiver ID reference is type + last 4 only, confidential.",email:"Email",display:"Display name",side:"Side",magic:"Email me my sign-in link",logout:"Sign out",mybook:"My bookings",pricing:"Pricing and subscription",monthfree:"free month",subt:"Then $2.50 Canada side / $1.50 Africa side. Subscription payment is in preparation, not yet active.",comt:"BravdAF commission on the parcel price, shown before booking: total, commission and traveller net.",range:"Price/kg range",ranget:"Proportional to the airline extra-bag price, with dated source, floor and ceiling. Without a source, price confirmed by a human.",bag:"Extra-bag price ($)",from:"Departure city",dest:"Arrival country or city",direction:"Direction",alldir:"Both directions",caaf:"Canada → Africa",afca:"Africa → Canada",trips:"Travellers — kilos available",requests:"Senders — parcel requests",iamtrav:"I travel, I have kilos",iamsend:"I send a parcel",fromair:"Departure airport",country:"Arrival country",city:"Arrival city",depart:"Departure date",arrive:"Expected arrival date",kg:"Kilos available",ppk:"Price per kilo ($)",airline:"Airline",srcdate:"Bag-price source date",phone:"Private phone, masked",cats:"Accepted / refused categories",pubnow:"Publish immediately",wanted:"Desired date",kgneed:"Kilos needed",budget:"Budget per kilo ($)",value:"Declared value ($)",contents:"Detailed contents, item by item",cats2:"Category",book:"Book",kgbook:"Kilos to book",ack:"I accept inspection and opening the parcel in front of the traveller. No prohibited items.",confirmbook:"Send booking request",safety:"Safety and privacy",safe1:"Never ID documents, home address or exact location in public.",safe2:"Phone and email masked until a confirmed booking.",safe3:"Approximate city or area only.",safe4:"The traveller may refuse any item, even after booking, if contents differ.",safe5:"Customs: possible duties and taxes by arrival country, agreed before handover.",recv:"Kilo receiver — confidential, never public",recvt:"Receiver name, phone and city: visible only to you, the other party after a confirmed booking, and the BravdAF admin in case of theft, loss or dispute (access logged).",recvname:"Receiver full name",recvphone:"Receiver phone",recvcity:"Receiver city",recvid:"ID reference (optional, type + last 4 only)",recvconsent:"The receiver consents to this confidential information being used for delivery and in case of theft, loss or dispute.",safe6:"Giver/sender and receiver: confidential information, never public; admin only in case of theft, loss or dispute, access logged. ID reference: type + last 4 characters only, never a photo or full number.",donor:"Kilo giver / sender — confidential, never public",donort:"Giver/sender name, phone and city: visible only to you, the other party after a confirmed booking, and the BravdAF admin in case of theft, loss or dispute (access logged).",donorname:"Giver/sender full name",donorphone:"Giver/sender phone",donorcity:"Giver/sender city",donorid:"ID reference (optional, type + last 4 only)",donorconsent:"The giver/sender consents to this confidential information being used for delivery and in case of theft, loss or dispute.",foot:"A BravdAF Inc. product. Canada ↔ Africa, all countries, both ways.",installapp:"Install app",iosinstall:"On iPhone (Safari): tap Share, then \u201cAdd to Home Screen\u201d."};
 var FR={};document.querySelectorAll("[data-i]").forEach(function(e){FR[e.dataset.i]=e.textContent});
 function toggleLang(){lang=lang==="fr"?"en":"fr";document.documentElement.lang=lang;document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=lang==="en"?(EN[e.dataset.i]||FR[e.dataset.i]):FR[e.dataset.i]});render()}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -224,4 +224,47 @@ async function loadBookings(){if(!user)return;var r=await sb.from("bravkilo_book
  document.getElementById("myBookings").innerHTML=html||'<p class="mut">Aucune réservation.</p>'}
 async function setBooking(id,status){await sb.from("bravkilo_bookings").update({status:status}).eq("id",id);loadBookings()}
 initUser();load();
-</script></body></html>
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+<script>
+(function () {
+  var box = document.getElementById("pwaInstallBox");
+  var btn = document.getElementById("pwaInstallBtn");
+  var help = document.getElementById("pwaIosHelp");
+  if (!box || !btn) return;
+  var deferred = null;
+  var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)
+    || window.navigator.standalone === true;
+  if (standalone) { box.hidden = true; return; }
+  var ua = window.navigator.userAgent || "";
+  var isIOS = /iphone|ipad|ipod/i.test(ua)
+    || (window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1);
+  var isSafari = /safari/i.test(ua) && !/crios|fxios|edgios|opios/i.test(ua);
+  if (isIOS && isSafari) { box.hidden = false; if (help) help.hidden = false; }
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferred = e;
+    box.hidden = false;
+  });
+  window.addEventListener("appinstalled", function () {
+    deferred = null;
+    box.hidden = true;
+  });
+  btn.addEventListener("click", function () {
+    if (deferred) {
+      deferred.prompt();
+      deferred.userChoice.then(function () { deferred = null; box.hidden = true; })
+        .catch(function () { deferred = null; });
+    } else if (help) {
+      help.hidden = false;
+    }
+  });
+})();
+</script>
+</body></html>

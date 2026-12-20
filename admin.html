@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="logo.png"><link rel="apple-touch-icon" href="logo.png">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="logo.png"><meta name="theme-color" content="#087f5b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="BravKilo">
 <title>BravKilo Admin</title><style>body{font-family:system-ui;margin:0;background:#fff7e8;color:#17201b}main{max-width:1100px;margin:auto;padding:24px}
 .card{background:#fff;border:1px solid #dfe8df;border-radius:18px;padding:18px;margin:14px 0}button{background:#087f5b;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}
 button.danger{background:#b91c1c}input{width:100%;padding:12px;border:1px solid #cbd8cd;border-radius:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.mut{color:#5c6b62}</style></head>
@@ -44,4 +44,12 @@ async function revealReceiver(id){var reason=prompt("Motif obligatoire : theft /
  document.getElementById("recv-"+id).innerHTML=r.error?esc(r.error.message):'<pre style="white-space:pre-wrap">'+esc(JSON.stringify(r.data,null,1))+'</pre>';loadAll()}
 async function del(table,id){if(confirm("Supprimer définitivement ?")){await sb.from(table).delete().eq("id",id);loadAll()}}
 init();
-</script></body></html>
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+</body></html>
