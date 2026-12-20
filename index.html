@@ -1,11 +1,11 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BravKilo — Kilos voyageurs Canada → Afrique</title><meta name="description" content="Voyageurs Canada vers Afrique avec kilos disponibles et expéditeurs de colis express inspectés.">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="logo.png"><link rel="apple-touch-icon" href="logo.png">
+<title>BravKilo — Kilos voyageurs Canada ↔ Afrique</title><meta name="description" content="Voyageurs Canada vers Afrique et Afrique vers Canada avec kilos disponibles, courrier et colis express inspectés dans les deux sens.">
 <style>
 :root{--ink:#17201b;--green:#087f5b;--lime:#b7e26b;--sand:#fff7e8;--card:#fff;--mut:#5c6b62;--line:#dfe8df;--warn:#8a4b00}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--sand)}
 header{position:sticky;top:0;background:#fffdf7ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
 .nav{max-width:1120px;margin:auto;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{font-size:28px;font-weight:900}.logo span{color:var(--green)}button,.btn{background:var(--green);color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:750;cursor:pointer;text-decoration:none;display:inline-block}
+.logo{font-size:28px;font-weight:900;display:flex;align-items:center;gap:10px}.logo img{width:54px;height:54px;background:#fff;flex:0 0 auto;border-radius:12px;object-fit:cover}.logo span{color:var(--green)}button,.btn{background:var(--green);color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:750;cursor:pointer;text-decoration:none;display:inline-block}
 button.alt,.btn.alt{background:#e8f5ee;color:var(--green)}button.warn{background:#b45309}
 .hero{max-width:1120px;margin:auto;padding:54px 18px 28px}.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.02;margin:8px 0}.hero p{font-size:19px;color:var(--mut);max-width:760px}
 .badge{display:inline-block;background:var(--lime);padding:6px 12px;border-radius:999px;font-weight:800}
@@ -17,10 +17,10 @@ section{margin:34px 0}h2{font-size:30px}label{display:block;font-weight:700;marg
 .ok{background:#e6f7ee;border-color:#9bd8b4}.small{font-size:14px}.tabs{display:flex;gap:8px;flex-wrap:wrap}.hidden{display:none}
 footer{background:#10231b;color:#fff;padding:34px 18px}footer div{max-width:1120px;margin:auto}
 </style></head><body>
-<header><div class="nav"><div class="logo">Brav<span>Kilo</span></div><div><a class="btn alt" href="#annonces" data-i="listings">Annonces</a> <a class="btn alt" href="#compte" data-i="account">Mon compte</a> <button class="alt" onclick="toggleLang()">FR | EN</button></div></div></header>
-<div class="hero"><span class="badge" data-i="badge">Canada → Afrique, tous pays</span>
-<h1 data-i="h1">Qui a des kilos pour l’Afrique ?</h1>
-<p data-i="intro">Voyageurs avec kilos disponibles, expéditeurs avec colis express : publication immédiate, contact masqué jusqu’à réservation confirmée, colis toujours inspecté avant fermeture.</p>
+<header><div class="nav"><div class="logo"><img src="logo.png" alt="Logo BravKilo, valise et avion fusionnés"><span style="color:inherit">Brav<span>Kilo</span></span></div><div><a class="btn alt" href="#annonces" data-i="listings">Annonces</a> <a class="btn alt" href="#compte" data-i="account">Mon compte</a> <button class="alt" onclick="toggleLang()">FR | EN</button></div></div></header>
+<div class="hero"><span class="badge" data-i="badge">Canada ↔ Afrique, tous pays, dans les deux sens</span>
+<h1 data-i="h1">Qui a des kilos pour l’Afrique ou pour le Canada ?</h1>
+<p data-i="intro">Courrier et colis express dans les deux sens, Canada → Afrique et Afrique → Canada. Voyageurs avec kilos disponibles, expéditeurs avec colis express : publication immédiate, contact masqué jusqu’à réservation confirmée, colis toujours inspecté avant fermeture.</p>
 <p><a class="btn" href="#publier" data-i="publish">Publier une annonce</a> <a class="btn alt" href="#annonces" data-i="search">Chercher des kilos</a></p></div>
 <main>
 <section class="alert"><strong data-i="gold">Règle d’or :</strong> <span data-i="goldt">un voyageur ne transporte jamais un colis fermé non inspecté. Contenu détaillé, ouverture devant le voyageur, pesée, photo, puis fermeture ensemble. Articles interdits ou illégaux refusés.</span></section>
@@ -48,7 +48,7 @@ footer{background:#10231b;color:#fff;padding:34px 18px}footer div{max-width:1120
 <p id="rangeOut" class="price"></p></div></div></section>
 
 <section id="annonces"><h2 data-i="listings">Annonces</h2>
-<div class="card"><div class="row"><div><label data-i="from">Ville de départ au Canada</label><input id="fFrom" oninput="render()"></div>
+<div class="card"><div class="row"><div><label data-i="direction">Sens du trajet</label><select id="fDir" onchange="render()"><option value="" data-i="alldir">Les deux sens</option><option value="canada-afrique" data-i="caaf">Canada → Afrique</option><option value="afrique-canada" data-i="afca">Afrique → Canada</option></select></div><div><label data-i="from">Ville de départ</label><input id="fFrom" oninput="render()"></div>
 <div><label data-i="dest">Pays ou ville d’arrivée</label><input id="fDest" oninput="render()"></div></div></div>
 <h3 data-i="trips">Voyageurs — kilos disponibles</h3><div id="trips" class="grid"></div>
 <h3 data-i="requests">Expéditeurs — demandes de colis</h3><div id="requests" class="grid"></div></section>
@@ -57,8 +57,9 @@ footer{background:#10231b;color:#fff;padding:34px 18px}footer div{max-width:1120
 <div class="tabs"><button onclick="showForm('trip')" data-i="iamtrav">Je voyage, j’ai des kilos</button><button class="alt" onclick="showForm('request')" data-i="iamsend">J’envoie un colis</button></div>
 
 <form id="tripForm" class="card" onsubmit="publishTrip(event)">
-<div class="row"><div><label data-i="from">Ville de départ au Canada</label><input name="from_city" required></div><div><label data-i="fromair">Aéroport départ</label><input name="from_airport"></div>
-<div><label data-i="country">Pays d’arrivée</label><input name="to_country" required placeholder="Cameroun, Sénégal, Côte d’Ivoire…"></div><div><label data-i="city">Ville d’arrivée</label><input name="to_city" required></div>
+<label data-i="direction">Sens du trajet</label><select name="direction" required><option value="canada-afrique">Canada → Afrique</option><option value="afrique-canada">Afrique → Canada</option></select>
+<div class="row"><div><label data-i="from">Ville de départ</label><input name="from_city" required></div><div><label data-i="fromair">Aéroport départ</label><input name="from_airport"></div>
+<div><label data-i="country">Pays d’arrivée</label><input name="to_country" required placeholder="Canada, Cameroun, Sénégal, Côte d’Ivoire…"></div><div><label data-i="city">Ville d’arrivée</label><input name="to_city" required></div>
 <div><label data-i="depart">Date de départ</label><input name="depart_date" type="date" required></div><div><label data-i="arrive">Date d’arrivée prévue</label><input name="arrive_date" type="date"></div>
 <div><label data-i="kg">Kilos disponibles</label><input name="kg_available" type="number" min="0.5" max="100" step="0.5" required></div>
 <div><label data-i="ppk">Prix par kilo ($)</label><input name="price_per_kg" type="number" min="0" step="0.5" required></div>
@@ -70,7 +71,8 @@ footer{background:#10231b;color:#fff;padding:34px 18px}footer div{max-width:1120
 <p><button data-i="pubnow">Publier immédiatement</button></p></form>
 
 <form id="requestForm" class="card hidden" onsubmit="publishRequest(event)">
-<div class="row"><div><label data-i="from">Ville de départ au Canada</label><input name="from_city" required></div>
+<label data-i="direction">Sens du trajet</label><select name="direction" required><option value="canada-afrique">Canada → Afrique</option><option value="afrique-canada">Afrique → Canada</option></select>
+<div class="row"><div><label data-i="from">Ville de départ</label><input name="from_city" required></div>
 <div><label data-i="country">Pays d’arrivée</label><input name="to_country" required></div><div><label data-i="city">Ville d’arrivée</label><input name="to_city" required></div>
 <div><label data-i="wanted">Date souhaitée</label><input name="desired_date" type="date"></div>
 <div><label data-i="kgneed">Kilos nécessaires</label><input name="kg_needed" type="number" min="0.5" max="100" step="0.5" required></div>
@@ -79,6 +81,20 @@ footer{background:#10231b;color:#fff;padding:34px 18px}footer div{max-width:1120
 <div><label data-i="phone">Téléphone privé, masqué</label><input name="phone" required></div></div>
 <label data-i="contents">Contenu détaillé, article par article</label><textarea name="contents" rows="4" required placeholder="Ex. 3 robes, 2 paires de chaussures, documents…"></textarea>
 <label data-i="cats2">Catégorie</label><input name="categories">
+<fieldset><legend data-i="donor">Donneur / expéditeur des kilos — confidentiel, jamais public</legend>
+<p class="mut" data-i="donort">Nom, téléphone et ville du donneur/expéditeur : visibles seulement par vous, l’autre partie après réservation confirmée, et l’admin BravdAF en cas de vol, perte ou litige (accès journalisé).</p>
+<div class="row"><div><label data-i="donorname">Nom complet du donneur/expéditeur</label><input name="donor_full_name" required></div>
+<div><label data-i="donorphone">Téléphone du donneur/expéditeur</label><input name="donor_phone" required></div>
+<div><label data-i="donorcity">Ville du donneur/expéditeur</label><input name="donor_city" required></div>
+<div><label data-i="donorid">Référence pièce d’identité (optionnel, type + 4 derniers seulement)</label><input name="donor_id_ref" maxlength="40" placeholder="Ex. Passeport …1234 — jamais le numéro complet ni photo"></div></div>
+<label><input name="donor_consent" type="checkbox" required style="width:auto"> <span data-i="donorconsent">Le donneur/expéditeur consent à ce que ces informations confidentielles soient utilisées pour la livraison et en cas de vol, perte ou litige.</span></label></fieldset>
+<fieldset><legend data-i="recv">Receveur des kilos — confidentiel, jamais public</legend>
+<p class="mut" data-i="recvt">Nom, téléphone et ville du receveur : visibles seulement par vous, l’autre partie après réservation confirmée, et l’admin BravdAF en cas de vol, perte ou litige (accès journalisé).</p>
+<div class="row"><div><label data-i="recvname">Nom complet du receveur</label><input name="receiver_full_name" required></div>
+<div><label data-i="recvphone">Téléphone du receveur</label><input name="receiver_phone" required></div>
+<div><label data-i="recvcity">Ville du receveur</label><input name="receiver_city" required></div>
+<div><label data-i="recvid">Référence pièce d’identité (optionnel, type + 4 derniers seulement)</label><input name="receiver_id_ref" maxlength="40" placeholder="Ex. Passeport …1234 — jamais le numéro complet ni photo"></div></div>
+<label><input name="receiver_consent" type="checkbox" required style="width:auto"> <span data-i="recvconsent">Le receveur consent à ce que ces informations confidentielles soient utilisées pour la livraison et en cas de vol, perte ou litige.</span></label></fieldset>
 <label>Notes</label><textarea name="notes" rows="3"></textarea>
 <p><button data-i="pubnow">Publier immédiatement</button></p></form>
 <p id="pubMsg" class="mut"></p></section>
@@ -86,6 +102,20 @@ footer{background:#10231b;color:#fff;padding:34px 18px}footer div{max-width:1120
 <section id="booking" class="card hidden"><h2 data-i="book">Réserver</h2><p id="bookInfo"></p>
 <label data-i="kgbook">Kilos à réserver</label><input id="bookKg" type="number" min="0.5" step="0.5">
 <label data-i="contents">Contenu détaillé, article par article</label><textarea id="bookContents" rows="4"></textarea>
+<fieldset id="donorFieldset"><legend data-i="donor">Donneur / expéditeur des kilos — confidentiel, jamais public</legend>
+<p class="mut" data-i="donort">Nom, téléphone et ville du donneur/expéditeur : visibles seulement par vous, l’autre partie après réservation confirmée, et l’admin BravdAF en cas de vol, perte ou litige (accès journalisé).</p>
+<div class="row"><div><label data-i="donorname">Nom complet du donneur/expéditeur</label><input id="donorName"></div>
+<div><label data-i="donorphone">Téléphone du donneur/expéditeur</label><input id="donorPhone"></div>
+<div><label data-i="donorcity">Ville du donneur/expéditeur</label><input id="donorCity"></div>
+<div><label data-i="donorid">Référence pièce d’identité (optionnel, type + 4 derniers seulement)</label><input id="donorIdRef" maxlength="40" placeholder="Ex. Passeport …1234 — jamais le numéro complet ni photo"></div></div>
+<label><input id="donorConsent" type="checkbox" style="width:auto"> <span data-i="donorconsent">Le donneur/expéditeur consent à ce que ces informations confidentielles soient utilisées pour la livraison et en cas de vol, perte ou litige.</span></label></fieldset>
+<fieldset><legend data-i="recv">Receveur des kilos — confidentiel, jamais public</legend>
+<p class="mut" data-i="recvt">Nom, téléphone et ville du receveur : visibles seulement par vous, l’autre partie après réservation confirmée, et l’admin BravdAF en cas de vol, perte ou litige (accès journalisé).</p>
+<div class="row"><div><label data-i="recvname">Nom complet du receveur</label><input id="recvName"></div>
+<div><label data-i="recvphone">Téléphone du receveur</label><input id="recvPhone"></div>
+<div><label data-i="recvcity">Ville du receveur</label><input id="recvCity"></div>
+<div><label data-i="recvid">Référence pièce d’identité (optionnel, type + 4 derniers seulement)</label><input id="recvIdRef" maxlength="40" placeholder="Ex. Passeport …1234 — jamais le numéro complet ni photo"></div></div>
+<label><input id="recvConsent" type="checkbox" style="width:auto"> <span data-i="recvconsent">Le receveur consent à ce que ces informations confidentielles soient utilisées pour la livraison et en cas de vol, perte ou litige.</span></label></fieldset>
 <label><input id="inspectAck" type="checkbox" style="width:auto"> <span data-i="ack">J’accepte l’inspection et l’ouverture du colis devant le voyageur. Aucun article interdit.</span></label>
 <p id="bookTotal" class="price"></p><button onclick="submitBooking()" data-i="confirmbook">Envoyer la réservation</button>
 <p id="bookMsg" class="mut"></p></section>
@@ -95,9 +125,10 @@ footer{background:#10231b;color:#fff;padding:34px 18px}footer div{max-width:1120
 <li data-i="safe2">Téléphone et courriel masqués jusqu’à réservation confirmée.</li>
 <li data-i="safe3">Ville ou secteur approximatif seulement.</li>
 <li data-i="safe4">Le voyageur peut refuser tout article, même après réservation, si le contenu diffère.</li>
+<li data-i="safe6">Donneur/expéditeur et receveur : informations confidentielles, jamais publiques; admin seulement en cas de vol, perte ou litige, accès journalisé. Référence pièce : type + 4 derniers caractères seulement, jamais photo ni numéro complet.</li>
 <li data-i="safe5">Douanes : droits et taxes éventuels selon le pays d’arrivée, à convenir avant remise.</li></ul></section>
 </main>
-<footer><div><strong>BravKilo</strong> — <span data-i="foot">Un produit BravdAF Inc. Canada → Afrique, tous pays.</span><br><a href="admin.html" style="color:#b7e26b">Admin</a></div></footer>
+<footer><div><strong>BravKilo</strong> — <span data-i="foot">Un produit BravdAF Inc. Canada ↔ Afrique, tous pays, dans les deux sens.</span><br><a href="admin.html" style="color:#b7e26b">Admin</a></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -105,7 +136,7 @@ var SB_URL="https://pfpjeouewvuvfaedoafx.supabase.co";
 var SB_KEY="sb_publishable_vvBk57JKujLiuS8TNt0plw_m5-ubQjQ";
 var sb=window.supabase.createClient(SB_URL,SB_KEY);
 var user=null,trips=[],requests=[],selected=null,lang="fr";
-var EN={listings:"Listings",account:"My account",badge:"Canada → Africa, all countries",h1:"Who has kilos for Africa?",intro:"Travellers with spare kilos, senders with express parcels: instant publishing, masked contact until a confirmed booking, parcels always inspected before closing.",publish:"Publish a listing",search:"Find kilos",gold:"Golden rule:",goldt:"a traveller never carries a sealed, uninspected parcel. Detailed contents, opened in front of the traveller, weighed, photographed, then closed together. Prohibited or illegal items refused.",how:"How it works",s1:"Publish",s1t:"Travellers list kilos, route and price. Senders publish their request and detailed contents.",s2:"Book",s2t:"Book inside BravKilo. Phone and email stay masked until the listing owner confirms.",s3:"Inspect and deliver",s3t:"Mandatory inspection, booking code, receiver identity checked in person, never published.",acct:"Magic-link sign-in, no password. No ID document, home address or exact location is requested or published.",email:"Email",display:"Display name",side:"Side",magic:"Email me my sign-in link",logout:"Sign out",mybook:"My bookings",pricing:"Pricing and subscription",monthfree:"free month",subt:"Then $2.50 Canada side / $1.50 Africa side. Subscription payment is in preparation, not yet active.",comt:"BravdAF commission on the parcel price, shown before booking: total, commission and traveller net.",range:"Price/kg range",ranget:"Proportional to the airline extra-bag price, with dated source, floor and ceiling. Without a source, price confirmed by a human.",bag:"Extra-bag price ($)",from:"Departure city in Canada",dest:"Arrival country or city",trips:"Travellers — kilos available",requests:"Senders — parcel requests",iamtrav:"I travel, I have kilos",iamsend:"I send a parcel",fromair:"Departure airport",country:"Arrival country",city:"Arrival city",depart:"Departure date",arrive:"Expected arrival date",kg:"Kilos available",ppk:"Price per kilo ($)",airline:"Airline",srcdate:"Bag-price source date",phone:"Private phone, masked",cats:"Accepted / refused categories",pubnow:"Publish immediately",wanted:"Desired date",kgneed:"Kilos needed",budget:"Budget per kilo ($)",value:"Declared value ($)",contents:"Detailed contents, item by item",cats2:"Category",book:"Book",kgbook:"Kilos to book",ack:"I accept inspection and opening the parcel in front of the traveller. No prohibited items.",confirmbook:"Send booking request",safety:"Safety and privacy",safe1:"Never ID documents, home address or exact location in public.",safe2:"Phone and email masked until a confirmed booking.",safe3:"Approximate city or area only.",safe4:"The traveller may refuse any item, even after booking, if contents differ.",safe5:"Customs: possible duties and taxes by arrival country, agreed before handover.",foot:"A BravdAF Inc. product. Canada → Africa, all countries."};
+var EN={listings:"Listings",account:"My account",badge:"Canada ↔ Africa, all countries, both ways",h1:"Who has kilos for Africa or for Canada?",intro:"Courier and express parcels both ways, Canada → Africa and Africa → Canada. Travellers with spare kilos, senders with express parcels: instant publishing, masked contact until a confirmed booking, parcels always inspected before closing.",publish:"Publish a listing",search:"Find kilos",gold:"Golden rule:",goldt:"a traveller never carries a sealed, uninspected parcel. Detailed contents, opened in front of the traveller, weighed, photographed, then closed together. Prohibited or illegal items refused.",how:"How it works",s1:"Publish",s1t:"Travellers list kilos, route and price. Senders publish their request and detailed contents.",s2:"Book",s2t:"Book inside BravKilo. Phone and email stay masked until the listing owner confirms.",s3:"Inspect and deliver",s3t:"Mandatory inspection, booking code, receiver identity checked in person, never published.",acct:"Magic-link sign-in, no password. No ID document photo, full ID number, home address or exact location is requested or published; optional giver/receiver ID reference is type + last 4 only, confidential.",email:"Email",display:"Display name",side:"Side",magic:"Email me my sign-in link",logout:"Sign out",mybook:"My bookings",pricing:"Pricing and subscription",monthfree:"free month",subt:"Then $2.50 Canada side / $1.50 Africa side. Subscription payment is in preparation, not yet active.",comt:"BravdAF commission on the parcel price, shown before booking: total, commission and traveller net.",range:"Price/kg range",ranget:"Proportional to the airline extra-bag price, with dated source, floor and ceiling. Without a source, price confirmed by a human.",bag:"Extra-bag price ($)",from:"Departure city",dest:"Arrival country or city",direction:"Direction",alldir:"Both directions",caaf:"Canada → Africa",afca:"Africa → Canada",trips:"Travellers — kilos available",requests:"Senders — parcel requests",iamtrav:"I travel, I have kilos",iamsend:"I send a parcel",fromair:"Departure airport",country:"Arrival country",city:"Arrival city",depart:"Departure date",arrive:"Expected arrival date",kg:"Kilos available",ppk:"Price per kilo ($)",airline:"Airline",srcdate:"Bag-price source date",phone:"Private phone, masked",cats:"Accepted / refused categories",pubnow:"Publish immediately",wanted:"Desired date",kgneed:"Kilos needed",budget:"Budget per kilo ($)",value:"Declared value ($)",contents:"Detailed contents, item by item",cats2:"Category",book:"Book",kgbook:"Kilos to book",ack:"I accept inspection and opening the parcel in front of the traveller. No prohibited items.",confirmbook:"Send booking request",safety:"Safety and privacy",safe1:"Never ID documents, home address or exact location in public.",safe2:"Phone and email masked until a confirmed booking.",safe3:"Approximate city or area only.",safe4:"The traveller may refuse any item, even after booking, if contents differ.",safe5:"Customs: possible duties and taxes by arrival country, agreed before handover.",recv:"Kilo receiver — confidential, never public",recvt:"Receiver name, phone and city: visible only to you, the other party after a confirmed booking, and the BravdAF admin in case of theft, loss or dispute (access logged).",recvname:"Receiver full name",recvphone:"Receiver phone",recvcity:"Receiver city",recvid:"ID reference (optional, type + last 4 only)",recvconsent:"The receiver consents to this confidential information being used for delivery and in case of theft, loss or dispute.",safe6:"Giver/sender and receiver: confidential information, never public; admin only in case of theft, loss or dispute, access logged. ID reference: type + last 4 characters only, never a photo or full number.",donor:"Kilo giver / sender — confidential, never public",donort:"Giver/sender name, phone and city: visible only to you, the other party after a confirmed booking, and the BravdAF admin in case of theft, loss or dispute (access logged).",donorname:"Giver/sender full name",donorphone:"Giver/sender phone",donorcity:"Giver/sender city",donorid:"ID reference (optional, type + last 4 only)",donorconsent:"The giver/sender consents to this confidential information being used for delivery and in case of theft, loss or dispute.",foot:"A BravdAF Inc. product. Canada ↔ Africa, all countries, both ways."};
 var FR={};document.querySelectorAll("[data-i]").forEach(function(e){FR[e.dataset.i]=e.textContent});
 function toggleLang(){lang=lang==="fr"?"en":"fr";document.documentElement.lang=lang;document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=lang==="en"?(EN[e.dataset.i]||FR[e.dataset.i]):FR[e.dataset.i]});render()}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -127,27 +158,38 @@ function needLogin(){if(user)return true;document.getElementById("compte").scrol
 async function load(){var a=await sb.from("bravkilo_trips").select("*").eq("status","active").order("depart_date");
  var b=await sb.from("bravkilo_requests").select("*").eq("status","active").order("created_at",{ascending:false});
  trips=a.data||[];requests=b.data||[];render()}
-function match(x){var f=document.getElementById("fFrom").value.toLowerCase(),d=document.getElementById("fDest").value.toLowerCase();
- return(!f||x.from_city.toLowerCase().includes(f))&&(!d||(x.to_country+" "+x.to_city).toLowerCase().includes(d))}
+function dirOf(x){return x.direction||((x.to_country||"").toLowerCase().includes("canada")?"afrique-canada":"canada-afrique")}
+function dirLabel(x){return dirOf(x)==="afrique-canada"?"Afrique → Canada":"Canada → Afrique"}
+function match(x){var f=document.getElementById("fFrom").value.toLowerCase(),d=document.getElementById("fDest").value.toLowerCase(),dir=document.getElementById("fDir").value;
+ return(!dir||dirOf(x)===dir)&&(!f||x.from_city.toLowerCase().includes(f))&&(!d||(x.to_country+" "+x.to_city).toLowerCase().includes(d))}
 function render(){var t=trips.filter(match),r=requests.filter(match);
- document.getElementById("trips").innerHTML=t.length?t.map(function(x){return '<article class="card"><h3>'+esc(x.from_city)+' → '+esc(x.to_city)+', '+esc(x.to_country)+'</h3><p class="price">'+esc(x.kg_available)+' kg · '+money(x.price_per_kg)+'/kg</p><p>'+esc(x.depart_date)+(x.airline?' · '+esc(x.airline):'')+'</p><p class="mut">'+esc(x.display_name)+' · '+(lang==="en"?"contact masked":"contact masqué")+'</p><p>'+esc(x.categories||"")+'</p><p>'+esc(x.notes||"")+'</p><button onclick="openBooking(\'trip\',\''+x.id+'\')">'+(lang==="en"?"Book kilos":"Réserver des kilos")+'</button></article>'}).join(""):'<p class="mut">'+(lang==="en"?"No traveller listing yet.":"Aucune annonce voyageur pour le moment.")+'</p>';
- document.getElementById("requests").innerHTML=r.length?r.map(function(x){return '<article class="card"><h3>'+esc(x.from_city)+' → '+esc(x.to_city)+', '+esc(x.to_country)+'</h3><p class="price">'+esc(x.kg_needed)+' kg'+(x.budget_per_kg?' · '+money(x.budget_per_kg)+'/kg':'')+'</p><p>'+esc(x.contents)+'</p><p class="mut">'+esc(x.display_name)+' · '+(lang==="en"?"contact masked":"contact masqué")+'</p><button onclick="openBooking(\'request\',\''+x.id+'\')">'+(lang==="en"?"Offer kilos":"Proposer des kilos")+'</button></article>'}).join(""):'<p class="mut">'+(lang==="en"?"No sender request yet.":"Aucune demande expéditeur pour le moment.")+'</p>'}
+ document.getElementById("trips").innerHTML=t.length?t.map(function(x){return '<article class="card"><span class="badge">'+dirLabel(x)+'</span><h3>'+esc(x.from_city)+' → '+esc(x.to_city)+', '+esc(x.to_country)+'</h3><p class="price">'+esc(x.kg_available)+' kg · '+money(x.price_per_kg)+'/kg</p><p>'+esc(x.depart_date)+(x.airline?' · '+esc(x.airline):'')+'</p><p class="mut">'+esc(x.display_name)+' · '+(lang==="en"?"contact masked":"contact masqué")+'</p><p>'+esc(x.categories||"")+'</p><p>'+esc(x.notes||"")+'</p><button onclick="openBooking(\'trip\',\''+x.id+'\')">'+(lang==="en"?"Book kilos":"Réserver des kilos")+'</button></article>'}).join(""):'<p class="mut">'+(lang==="en"?"No traveller listing yet.":"Aucune annonce voyageur pour le moment.")+'</p>';
+ document.getElementById("requests").innerHTML=r.length?r.map(function(x){return '<article class="card"><span class="badge">'+dirLabel(x)+'</span><h3>'+esc(x.from_city)+' → '+esc(x.to_city)+', '+esc(x.to_country)+'</h3><p class="price">'+esc(x.kg_needed)+' kg'+(x.budget_per_kg?' · '+money(x.budget_per_kg)+'/kg':'')+'</p><p>'+esc(x.contents)+'</p><p class="mut">'+esc(x.display_name)+' · '+(lang==="en"?"contact masked":"contact masqué")+'</p><button onclick="openBooking(\'request\',\''+x.id+'\')">'+(lang==="en"?"Offer kilos":"Proposer des kilos")+'</button></article>'}).join(""):'<p class="mut">'+(lang==="en"?"No sender request yet.":"Aucune demande expéditeur pour le moment.")+'</p>'}
 function showForm(k){document.getElementById("tripForm").classList.toggle("hidden",k!=="trip");document.getElementById("requestForm").classList.toggle("hidden",k!=="request")}
 function formData(id){var o={};new FormData(document.getElementById(id)).forEach(function(v,k){o[k]=v===""?null:v});return o}
 async function saveContact(type,id,phone){await sb.from("bravkilo_contacts").upsert({owner_id:user.id,listing_type:type,listing_id:id,phone:phone,email:user.email},{onConflict:"owner_id,listing_type,listing_id"})}
 async function publishTrip(e){e.preventDefault();if(!needLogin())return;var o=formData("tripForm"),phone=o.phone;delete o.phone;
  o.owner_id=user.id;o.display_name=localStorage.getItem("bk_name")||user.email.split("@")[0];
  if(o.extra_bag_price){o.price_min=(o.extra_bag_price/23*0.5).toFixed(2);o.price_max=(o.extra_bag_price/23*1.2).toFixed(2)}
- var r=await sb.from("bravkilo_trips").insert(o).select().single();
+ var r=await sb.from("bravkilo_trips").insert(o).select().single();if(r.error&&/direction/.test(r.error.message)){delete o.direction;r=await sb.from("bravkilo_trips").insert(o).select().single()}
  document.getElementById("pubMsg").textContent=r.error?r.error.message:(lang==="en"?"Trip published immediately.":"Voyage publié immédiatement.");
  if(!r.error){await saveContact("trip",r.data.id,phone);e.target.reset();load()}}
 async function publishRequest(e){e.preventDefault();if(!needLogin())return;var o=formData("requestForm"),phone=o.phone;delete o.phone;
+ var recv={full_name:o.receiver_full_name,phone:o.receiver_phone,city:o.receiver_city,id_ref_private:o.receiver_id_ref||null,consent:!!o.receiver_consent};
+ var donor={full_name:o.donor_full_name,phone:o.donor_phone,city:o.donor_city,id_ref_private:o.donor_id_ref||null,consent:!!o.donor_consent};
+ delete o.receiver_full_name;delete o.receiver_phone;delete o.receiver_city;delete o.receiver_id_ref;delete o.receiver_consent;
+ delete o.donor_full_name;delete o.donor_phone;delete o.donor_city;delete o.donor_id_ref;delete o.donor_consent;
  o.owner_id=user.id;o.display_name=localStorage.getItem("bk_name")||user.email.split("@")[0];
- var r=await sb.from("bravkilo_requests").insert(o).select().single();
+ var r=await sb.from("bravkilo_requests").insert(o).select().single();if(r.error&&/direction/.test(r.error.message)){delete o.direction;r=await sb.from("bravkilo_requests").insert(o).select().single()}
  document.getElementById("pubMsg").textContent=r.error?r.error.message:(lang==="en"?"Request published immediately.":"Demande publiée immédiatement.");
- if(!r.error){await saveContact("request",r.data.id,phone);e.target.reset();load()}}
+ if(!r.error){await saveContact("request",r.data.id,phone);
+  var rr=await sb.from("bravkilo_receivers").insert({request_id:r.data.id,created_by:user.id,full_name:recv.full_name,phone:recv.phone,city:recv.city,country:o.to_country,id_ref_private:recv.id_ref_private,consent:true});
+  if(rr.error){document.getElementById("pubMsg").textContent=(lang==="en"?"Request published but receiver not saved: ":"Demande publiée mais receveur non enregistré : ")+rr.error.message}
+  var dd=await sb.from("bravkilo_donors").insert({request_id:r.data.id,created_by:user.id,full_name:donor.full_name,phone:donor.phone,city:donor.city,country:null,id_ref_private:donor.id_ref_private,consent:true});
+  if(dd.error){document.getElementById("pubMsg").textContent=(lang==="en"?"Request published but giver/sender not saved: ":"Demande publiée mais donneur/expéditeur non enregistré : ")+dd.error.message}
+  e.target.reset();load()}}
 function openBooking(type,id){if(!needLogin())return;var x=(type==="trip"?trips:requests).find(function(y){return y.id===id});selected={type:type,x:x};
- document.getElementById("booking").classList.remove("hidden");
+ document.getElementById("booking").classList.remove("hidden");document.getElementById("donorFieldset").classList.toggle("hidden",type==="request");
  document.getElementById("bookInfo").textContent=x.from_city+" → "+x.to_city+", "+x.to_country+" · "+x.display_name;
  document.getElementById("booking").scrollIntoView({behavior:"smooth"});updateTotal()}
 function priceKg(){return selected.type==="trip"?Number(selected.x.price_per_kg):Number(selected.x.budget_per_kg||0)}
@@ -156,12 +198,14 @@ function updateTotal(){if(!selected)return;var kg=Number(document.getElementById
 document.getElementById("bookKg").addEventListener("input",updateTotal);
 async function submitBooking(){if(!needLogin()||!selected)return;var kg=Number(document.getElementById("bookKg").value||0);
  var contents=document.getElementById("bookContents").value.trim(),ack=document.getElementById("inspectAck").checked;
- if(!kg||!contents||!ack){document.getElementById("bookMsg").textContent=lang==="en"?"Kilos, detailed contents and inspection agreement required.":"Kilos, contenu détaillé et accord d’inspection obligatoires.";return}
+ var recv={full_name:document.getElementById("recvName").value.trim(),phone:document.getElementById("recvPhone").value.trim(),city:document.getElementById("recvCity").value.trim(),country:selected.x.to_country,id_ref_private:document.getElementById("recvIdRef").value.trim()||null,consent:document.getElementById("recvConsent").checked};
+ var donor=selected.type==="trip"?{full_name:document.getElementById("donorName").value.trim(),phone:document.getElementById("donorPhone").value.trim(),city:document.getElementById("donorCity").value.trim(),country:null,id_ref_private:document.getElementById("donorIdRef").value.trim()||null,consent:document.getElementById("donorConsent").checked}:null;
+ if(!kg||!contents||!ack||!recv.full_name||!recv.phone||!recv.city||!recv.consent||(donor&&(!donor.full_name||!donor.phone||!donor.city||!donor.consent))){document.getElementById("bookMsg").textContent=lang==="en"?"Kilos, contents, inspection, giver/sender and receiver name/phone/city and their consent required.":"Kilos, contenu, inspection, nom/téléphone/ville du donneur/expéditeur et du receveur et leurs consentements obligatoires.";return}
  var total=kg*priceKg();
  var row={listing_owner_id:selected.x.owner_id,requester_id:user.id,kg:kg,price_per_kg:priceKg(),total:total.toFixed(2),
  commission:(total*0.05).toFixed(2),net_traveller:(total*0.95).toFixed(2),contents:contents,inspection_ack:true};
  if(selected.type==="trip")row.trip_id=selected.x.id;else row.request_id=selected.x.id;
- var r=await sb.from("bravkilo_bookings").insert(row).select().single();
+ var r=await sb.rpc("bravkilo_create_booking_with_parties",{p_booking:row,p_receiver:recv,p_donor:donor});
  document.getElementById("bookMsg").textContent=r.error?r.error.message:((lang==="en"?"Booking sent. Code: ":"Réservation envoyée. Code : ")+r.data.code+" — "+(lang==="en"?"contact revealed after confirmation.":"contact révélé après confirmation."));
  if(!r.error)loadBookings()}
 async function loadBookings(){if(!user)return;var r=await sb.from("bravkilo_bookings").select("*").order("created_at",{ascending:false});
@@ -169,7 +213,11 @@ async function loadBookings(){if(!user)return;var r=await sb.from("bravkilo_book
  for(var i=0;i<rows.length;i++){var b=rows[i],contact="";
   if(b.status==="confirmed"||b.status==="completed"){
    var lid=b.trip_id||b.request_id;var c=await sb.from("bravkilo_contacts").select("*").eq("listing_id",lid);
-   contact=(c.data||[]).map(function(x){return esc(x.phone||"")+" "+esc(x.email||"")}).join("<br>")}
+   contact=(c.data||[]).map(function(x){return esc(x.phone||"")+" "+esc(x.email||"")}).join("<br>");
+   var rv=await sb.from("bravkilo_receivers").select("*").or("booking_id.eq."+b.id+(b.request_id?",request_id.eq."+b.request_id:""));
+   if(rv.data&&rv.data.length){var z=rv.data[0];contact+=(contact?"<br>":"")+(lang==="en"?"Receiver (confidential): ":"Receveur (confidentiel) : ")+esc(z.full_name)+" · "+esc(z.phone)+" · "+esc(z.city)+(z.id_ref_private?" · "+esc(z.id_ref_private):"")}
+   var dn=await sb.from("bravkilo_donors").select("*").or("booking_id.eq."+b.id+(b.request_id?",request_id.eq."+b.request_id:""));
+   if(dn.data&&dn.data.length){var w=dn.data[0];contact+=(contact?"<br>":"")+(lang==="en"?"Giver/sender (confidential): ":"Donneur/expéditeur (confidentiel) : ")+esc(w.full_name)+" · "+esc(w.phone)+" · "+esc(w.city)+(w.id_ref_private?" · "+esc(w.id_ref_private):"")}}
   var mine=b.listing_owner_id===user.id;
   html+='<article class="card"><strong>'+esc(b.code)+'</strong> · '+esc(b.status)+'<p>'+esc(b.kg)+' kg · '+money(b.total)+' · commission '+money(b.commission)+'</p><p>'+esc(b.contents)+'</p>'+(contact?'<p>'+contact+'</p>':'<p class="mut">Contact masqué</p>')
    +(mine&&b.status==="pending"?'<button onclick="setBooking(\''+b.id+'\',\'confirmed\')">Confirmer</button> <button class="warn" onclick="setBooking(\''+b.id+'\',\'rejected\')">Refuser</button>':'')+'</article>'}
