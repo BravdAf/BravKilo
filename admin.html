@@ -24,8 +24,8 @@ async function loadAll(){var t=await sb.from("bravkilo_trips").select("*").order
  var r=await sb.from("bravkilo_requests").select("*").order("created_at",{ascending:false});
  var b=await sb.from("bravkilo_bookings").select("*").order("created_at",{ascending:false});
  var c=await sb.from("bravkilo_contacts").select("*").order("created_at",{ascending:false});
- document.getElementById("trips").innerHTML=(t.data||[]).map(function(x){return card(x,"bravkilo_trips",(x.direction==="afrique-canada"?"Afrique → Canada · ":"Canada → Afrique · ")+x.from_city+" → "+x.to_city)}).join("")||"Aucun";
- document.getElementById("requests").innerHTML=(r.data||[]).map(function(x){return card(x,"bravkilo_requests",(x.direction==="afrique-canada"?"Afrique → Canada · ":"Canada → Afrique · ")+x.from_city+" → "+x.to_city)}).join("")||"Aucune";
+ document.getElementById("trips").innerHTML=(t.data||[]).map(function(x){return card(x,"bravkilo_trips",(x.direction==="afrique-canada"?"Afrique → Amériques · ":"Amériques → Afrique · ")+x.from_city+" → "+x.to_city)}).join("")||"Aucun";
+ document.getElementById("requests").innerHTML=(r.data||[]).map(function(x){return card(x,"bravkilo_requests",(x.direction==="afrique-canada"?"Afrique → Amériques · ":"Amériques → Afrique · ")+x.from_city+" → "+x.to_city)}).join("")||"Aucune";
  document.getElementById("bookings").innerHTML=(b.data||[]).map(function(x){return card(x,"bravkilo_bookings",x.code+" · "+x.status)}).join("")||"Aucune";
  document.getElementById("contacts").innerHTML=(c.data||[]).map(function(x){return card(x,"bravkilo_contacts",x.listing_type)}).join("")||"Aucun";
  var dn=await sb.rpc("bravkilo_admin_donors");

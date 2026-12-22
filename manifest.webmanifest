@@ -1,7 +1,7 @@
 {
-  "name": "BravKilo — Kilos voyageurs Canada ↔ Afrique",
+  "name": "BravKilo — Kilos voyageurs Amériques ↔ Afrique",
   "short_name": "BravKilo",
-  "description": "Voyageurs Canada ↔ Afrique avec kilos disponibles, courrier et colis express inspectés dans les deux sens. / Travellers Canada ↔ Africa with spare kilos, inspected courier and express parcels both ways.",
+  "description": "Voyageurs Amériques ↔ Afrique avec kilos disponibles, courrier et colis express inspectés dans les deux sens. / Travellers Americas ↔ Africa with spare kilos, inspected courier and express parcels both ways.",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "./index.html",
