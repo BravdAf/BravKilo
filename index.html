@@ -34,7 +34,7 @@ footer{background:#10231b;color:#fff;padding:34px 18px}footer div{max-width:1120
 <p class="mut" data-i="acct">Connexion par lien magique, sans mot de passe. Aucune pièce d’identité, adresse domiciliaire ni localisation exacte n’est demandée ni publiée.</p>
 <div id="authBox"><label data-i="email">Courriel</label><input id="email" type="email" autocomplete="email">
 <label data-i="display">Nom affiché</label><input id="displayName" placeholder="Ex. Marie N.">
-<label data-i="side">Votre zone (détectée en temps réel à la création du compte)</label><select id="side" onchange="showZonePrice()"><option value="afrique">Afrique</option><option value="canada">Canada</option><option value="usa">États-Unis</option><option value="ameriques">Reste des Amériques</option></select>
+<label data-i="side">Votre zone (détectée en temps réel à la création du compte)</label><select id="side" onchange="showZonePrice()"><option value="">Choisissez votre zone</option><option value="afrique">Afrique</option><option value="canada">Canada</option><option value="usa">États-Unis</option><option value="ameriques">Reste des Amériques</option></select>
 <p id="zonePrice" class="price"></p><p><button type="button" onclick="geoAccount()">📍 Détecter ma zone en temps réel</button> <span id="geoAcctMsg"></span></p>
 <label>Téléphone mobile (confirmation par SMS)</label><input id="phoneAcct" type="tel" autocomplete="tel" placeholder="+1 819 555 1234">
 <p><button type="button" onclick="smsLogin()">Recevoir mon code SMS</button></p>
@@ -289,11 +289,12 @@ function geoAccount(){
  navigator.geolocation.getCurrentPosition(async function(pos){
    var lat=pos.coords.latitude, lon=pos.coords.longitude, code="";
    try{var r=await fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude="+lat+"&longitude="+lon+"&localityLanguage=fr");var j=await r.json();code=(j.countryCode||"").toUpperCase()}catch(e){}
+   if(!code){try{var r2=await fetch("https://nominatim.openstreetmap.org/reverse?format=json&lat="+lat+"&lon="+lon);var j2=await r2.json();code=((j2.address&&j2.address.country_code)||"").toUpperCase()}catch(e){}}
    var side=null;
    if(code==="CA")side="canada";
    else if(code==="US")side="usa";
    else if(lon>=-20&&lon<=55&&lat>=-38&&lat<=38)side="afrique";
-   else if(lon>=-170&&lon<=-30&&lat>=-60&&lat<=85)side="ameriques";
+   else if(code&&lon>=-170&&lon<=-30&&lat>=-60&&lat<=85)side="ameriques";
    if(!side){m.textContent="Zone non reconnue : choisissez votre zone.";return}
    document.getElementById("side").value=side;
    localStorage.setItem("bk_side",side);
@@ -303,14 +304,14 @@ function geoAccount(){
 function bkSaveAcct(){localStorage.setItem("bk_side",document.getElementById("side").value);localStorage.setItem("bk_name",document.getElementById("displayName").value||"")}
 async function smsLogin(){
  bkSaveAcct();
- var phone=document.getElementById("phoneAcct").value.trim(), m=document.getElementById("authMsg");
+ var phone=document.getElementById("phoneAcct").value.trim().replace(/[\s()-]/g,""), m=document.getElementById("authMsg"); if(phone&&phone[0]!=="+")phone="+"+phone;
  if(!phone){m.textContent="Entrez votre numéro de téléphone mobile avec l'indicatif du pays.";return}
  var r=await sb.auth.signInWithOtp({phone:phone});
  m.textContent=r.error?("Envoi SMS impossible : "+r.error.message):"Code SMS envoyé. Entrez-le ci-dessus pour confirmer votre compte.";
 }
 async function smsVerify(){
- var phone=document.getElementById("phoneAcct").value.trim(), code=document.getElementById("smsCode").value.trim(), m=document.getElementById("authMsg");
- if(!phone||!code){m.textContent="Entrez votre téléphone et le code reçu par SMS.";return}
+ var phone=document.getElementById("phoneAcct").value.trim().replace(/[\s()-]/g,""), code=document.getElementById("smsCode").value.trim(), m=document.getElementById("authMsg");
+ if(phone&&phone[0]!=="+")phone="+"+phone; if(!phone||!code){m.textContent="Entrez votre téléphone et le code reçu par SMS.";return}
  var r=await sb.auth.verifyOtp({phone:phone,token:code,type:"sms"});
  m.textContent=r.error?("Code refusé : "+r.error.message):"Compte confirmé par SMS. Bienvenue sur BravKilo !";
  if(!r.error)refreshAuth();
