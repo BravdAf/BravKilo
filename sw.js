@@ -3,7 +3,7 @@
    les reservations, les contacts ni aucune requete non-GET ou cross-origin.
    Strategie: network-first pour la coquille, repli cache hors ligne. */
 "use strict";
-var CACHE = "bravkilo-shell-v1-19dec";
+var CACHE = "bravkilo-shell-v4-22dec-maj-auto";
 var SHELL = [
   "./",
   "./index.html",

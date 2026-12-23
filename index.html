@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="logo.png"><meta name="theme-color" content="#087f5b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="BravKilo">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="bravkilo-version" content="2026-12-22-2157"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="logo.png"><meta name="theme-color" content="#087f5b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="BravKilo">
 <title>BravKilo — Kilos voyageurs Amériques ↔ Afrique</title><meta name="description" content="Voyageurs Amériques vers Afrique et Afrique vers Amériques avec kilos disponibles, courrier et colis express inspectés dans les deux sens.">
 <style>
 :root{--ink:#17201b;--green:#087f5b;--lime:#b7e26b;--sand:#fff7e8;--card:#fff;--mut:#5c6b62;--line:#dfe8df;--warn:#8a4b00}
@@ -229,8 +229,27 @@ initUser();load();
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register("sw.js").catch(function () {});
+    navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(reg){
+      reg.update();
+      setInterval(function(){reg.update();checkBkVersion();},300000);
+      document.addEventListener("visibilitychange",function(){if(!document.hidden){reg.update();checkBkVersion();}});
+      window.addEventListener("focus",function(){reg.update();checkBkVersion();});
+      window.addEventListener("online",function(){reg.update();checkBkVersion();});
+    }).catch(function () {});
   });
+}
+var bkVer=(document.querySelector('meta[name="bravkilo-version"]')||{}).content;
+function checkBkVersion(){
+  fetch("./index.html?maj-check="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
+    var m=t.match(/name="bravkilo-version" content="([^"]+)"/);
+    if(m&&bkVer&&m[1]!==bkVer&&!document.getElementById("bkMaj")){
+      var b=document.createElement("div");b.id="bkMaj";
+      b.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;background:#111;color:#fff;padding:14px;border-radius:14px;z-index:9999;display:flex;gap:12px;align-items:center;justify-content:space-between";
+      b.innerHTML="<span>Une nouvelle version de BravKilo est disponible.</span>";
+      var btn=document.createElement("button");btn.textContent="Mettre à jour";
+      btn.onclick=function(){location.reload();};b.appendChild(btn);document.body.appendChild(b);
+    }
+  }).catch(function(){});
 }
 </script>
 <script>
