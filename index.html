@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="bravkilo-version" content="2026-12-22-2213"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="logo.png"><meta name="theme-color" content="#087f5b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="BravKilo">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="bravkilo-version" content="2026-12-22-2225"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="logo.png"><meta name="theme-color" content="#087f5b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="BravKilo">
 <title>BravKilo — Kilos voyageurs Amériques ↔ Afrique</title><meta name="description" content="Voyageurs Amériques vers Afrique et Afrique vers Amériques avec kilos disponibles, courrier et colis express inspectés dans les deux sens.">
 <style>
 :root{--ink:#17201b;--green:#087f5b;--lime:#b7e26b;--sand:#fff7e8;--card:#fff;--mut:#5c6b62;--line:#dfe8df;--warn:#8a4b00}
@@ -24,7 +24,7 @@ footer{background:#10231b;color:#fff;padding:34px 18px}footer div{max-width:1120
 <p><a class="btn" href="#publier" data-i="publish">Publier une annonce</a> <a class="btn alt" href="#annonces" data-i="search">Chercher des kilos</a></p><p id="pwaInstallBox"><button id="pwaInstallBtn" type="button" data-i="installapp">Installer l’application</button> <span id="pwaIosHelp" class="mut" hidden data-i="iosinstall">Si rien ne s’ouvre : Chrome ⋮ → « Installer l’application » ou « Ajouter à l’écran d’accueil ». iPhone Safari : Partager → « Sur l’écran d’accueil ».</span></p></div>
 <main>
 <section class="alert"><strong data-i="gold">Règle d’or :</strong> <span data-i="goldt">un voyageur ne transporte jamais un colis fermé non inspecté. Contenu détaillé, ouverture devant le voyageur, pesée, photo, puis fermeture ensemble. Articles interdits ou illégaux refusés.</span></section>
-<section class="card"><h2>Politique de responsabilité, perte et vol</h2><p>BravdAF Inc. met en contact un voyageur et un expéditeur, puis se retire de l’échange. Dès la mise en contact, BravdAF Inc. n’est pas responsable des dégâts, pertes, vols ou retards liés au colis.</p><p><strong>Vérification obligatoire :</strong> l’article doit être vérifié devant les deux parties avant de fermer le sac, photo à l’appui à la remise et à la réception. Aucun colis fermé non inspecté.</p><p><strong>Perte et vol :</strong> sans assurance, l’expéditeur assume le risque ; une assurance optionnelle peut couvrir la valeur déclarée. Fausse déclaration : responsabilité de l’expéditeur. Perte pendant la détention : responsabilité du voyageur.</p><p><strong>Notes d’appréciation :</strong> après chaque voyage validé, chaque partie note l’autre. Ces notes déterminent le niveau de crédibilité et de confiance affiché sur le profil.</p></section>
+<p><a href="#" onclick="openPolicy(event)">Politique de responsabilité, perte, vol et confidentialité</a></p>
 
 <section><h2 data-i="how">Comment ça marche</h2><div class="grid">
 <div class="card"><h3>1. <span data-i="s1">Publier</span></h3><p data-i="s1t">Le voyageur annonce ses kilos, sa route et son prix. L’expéditeur publie sa demande et le contenu détaillé.</p></div>
@@ -168,13 +168,13 @@ function render(){var t=trips.filter(match),r=requests.filter(match);
 function showForm(k){document.getElementById("tripForm").classList.toggle("hidden",k!=="trip");document.getElementById("requestForm").classList.toggle("hidden",k!=="request")}
 function formData(id){var o={};new FormData(document.getElementById(id)).forEach(function(v,k){o[k]=v===""?null:v});return o}
 async function saveContact(type,id,phone){await sb.from("bravkilo_contacts").upsert({owner_id:user.id,listing_type:type,listing_id:id,phone:phone,email:user.email},{onConflict:"owner_id,listing_type,listing_id"})}
-async function publishTrip(e){e.preventDefault();if(!needLogin())return;var o=formData("tripForm"),phone=o.phone;delete o.phone;
+async function publishTrip(e){e.preventDefault();if(!window._polOk){requirePolicy(function(){window._polOk=true;publishTrip(e);});return;}window._polOk=false;if(!needLogin())return;var o=formData("tripForm"),phone=o.phone;delete o.phone;
  o.owner_id=user.id;o.display_name=localStorage.getItem("bk_name")||user.email.split("@")[0];
  if(o.extra_bag_price){o.price_min=(o.extra_bag_price/23*0.5).toFixed(2);o.price_max=(o.extra_bag_price/23*1.2).toFixed(2)}
  var r=await sb.from("bravkilo_trips").insert(o).select().single();if(r.error&&/direction/.test(r.error.message)){delete o.direction;r=await sb.from("bravkilo_trips").insert(o).select().single()}
  document.getElementById("pubMsg").textContent=r.error?r.error.message:(lang==="en"?"Trip published immediately.":"Voyage publié immédiatement.");
  if(!r.error){await saveContact("trip",r.data.id,phone);e.target.reset();load()}}
-async function publishRequest(e){e.preventDefault();if(!needLogin())return;var o=formData("requestForm"),phone=o.phone;delete o.phone;
+async function publishRequest(e){e.preventDefault();if(!window._polOk){requirePolicy(function(){window._polOk=true;publishRequest(e);});return;}window._polOk=false;if(!needLogin())return;var o=formData("requestForm"),phone=o.phone;delete o.phone;
  var recv={full_name:o.receiver_full_name,phone:o.receiver_phone,city:o.receiver_city,id_ref_private:o.receiver_id_ref||null,consent:!!o.receiver_consent};
  var donor={full_name:o.donor_full_name,phone:o.donor_phone,city:o.donor_city,id_ref_private:o.donor_id_ref||null,consent:!!o.donor_consent};
  delete o.receiver_full_name;delete o.receiver_phone;delete o.receiver_city;delete o.receiver_id_ref;delete o.receiver_consent;
@@ -350,5 +350,27 @@ function showZonePrice(){
  document.getElementById("packBox").style.display="block";
  document.getElementById("packPrice").textContent=n+" voyage(s) validé(s) : "+(n*per).toFixed(2).replace(".",",")+" $ ("+per.toFixed(2).replace(".",",")+" $/voyage, valables 1 an).";
 }
+</script>
+<dialog id="policyDlg" style="max-width:640px;width:92%;border-radius:16px;padding:22px">
+<h2>Annonce, politique et confidentialité</h2>
+<div style="max-height:55vh;overflow:auto">
+<p><strong>Responsabilité :</strong> BravdAF Inc. met en contact un voyageur et un expéditeur, puis se retire de l’échange. Dès la mise en contact, BravdAF Inc. n’est pas responsable des dégâts, pertes, vols ou retards liés au colis.</p>
+<p><strong>Vérification obligatoire :</strong> l’article doit être vérifié devant les deux parties avant de fermer le sac, photo à l’appui à la remise et à la réception. Aucun colis fermé non inspecté. Articles interdits ou illégaux refusés.</p>
+<p><strong>Perte et vol :</strong> sans assurance, l’expéditeur assume le risque ; une assurance optionnelle peut couvrir la valeur déclarée. Fausse déclaration : responsabilité de l’expéditeur. Perte pendant la détention : responsabilité du voyageur.</p>
+<p><strong>Confidentialité :</strong> donneur et receveur : informations confidentielles, jamais publiques ; admin seulement en cas de vol, perte ou litige, accès journalisé. Téléphone masqué jusqu’à réservation confirmée. Aucune pièce d’identité complète, adresse domiciliaire ni localisation exacte en public.</p>
+<p><strong>Notes d’appréciation :</strong> après chaque voyage validé, chaque partie note l’autre en étoiles. Ces notes déterminent le niveau de crédibilité et de confiance affiché sur le profil.</p>
+</div>
+<label><input id="policyAccept" type="checkbox" style="width:auto"> J’ai lu et j’accepte la politique de responsabilité et de confidentialité.</label>
+<p><button type="button" onclick="confirmPolicy()">Accepter et publier</button> <button type="button" onclick="document.getElementById('policyDlg').close()">Annuler</button></p>
+<p id="policyMsg"></p></dialog>
+<script>
+var pendingPublish=null;
+function openPolicy(e){if(e)e.preventDefault();pendingPublish=null;document.getElementById('policyDlg').showModal();}
+function confirmPolicy(){
+ if(!document.getElementById('policyAccept').checked){document.getElementById('policyMsg').textContent="Cochez l’acceptation pour continuer.";return;}
+ document.getElementById('policyDlg').close();
+ if(pendingPublish){var f=pendingPublish;pendingPublish=null;f();}
+}
+function requirePolicy(fn){pendingPublish=fn;document.getElementById('policyAccept').checked=false;document.getElementById('policyMsg').textContent="";document.getElementById('policyDlg').showModal();}
 </script>
 </body></html>
