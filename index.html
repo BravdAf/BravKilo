@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="bravkilo-version" content="2026-12-22-2203"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="logo.png"><meta name="theme-color" content="#087f5b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="BravKilo">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="bravkilo-version" content="2026-12-22-2213"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="logo.png"><meta name="theme-color" content="#087f5b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="BravKilo">
 <title>BravKilo — Kilos voyageurs Amériques ↔ Afrique</title><meta name="description" content="Voyageurs Amériques vers Afrique et Afrique vers Amériques avec kilos disponibles, courrier et colis express inspectés dans les deux sens.">
 <style>
 :root{--ink:#17201b;--green:#087f5b;--lime:#b7e26b;--sand:#fff7e8;--card:#fff;--mut:#5c6b62;--line:#dfe8df;--warn:#8a4b00}
@@ -345,7 +345,7 @@ async function smsVerify(){
 var BK_PRICES={afrique:"1,20 $/mois",canada:"2,50 $/mois",usa:"3,00 $ US/mois",ameriques:"2,00 $ US/mois"};
 function showZonePrice(){
  var side=document.getElementById("side").value;
- document.getElementById("zonePrice").textContent="Votre prix : "+BK_PRICES[side]+" après 1 mois gratuit.";
+ document.getElementById("zonePrice").textContent="";
  var per=side==="canada"?2:1.5, n=Number(document.getElementById("packN").value||1);
  document.getElementById("packBox").style.display="block";
  document.getElementById("packPrice").textContent=n+" voyage(s) validé(s) : "+(n*per).toFixed(2).replace(".",",")+" $ ("+per.toFixed(2).replace(".",",")+" $/voyage, valables 1 an).";
