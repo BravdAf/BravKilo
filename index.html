@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="bravkilo-version" content="2026-12-22-2157"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="logo.png"><meta name="theme-color" content="#087f5b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="BravKilo">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="bravkilo-version" content="2026-12-22-2203"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="logo.png"><meta name="theme-color" content="#087f5b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="BravKilo">
 <title>BravKilo — Kilos voyageurs Amériques ↔ Afrique</title><meta name="description" content="Voyageurs Amériques vers Afrique et Afrique vers Amériques avec kilos disponibles, courrier et colis express inspectés dans les deux sens.">
 <style>
 :root{--ink:#17201b;--green:#087f5b;--lime:#b7e26b;--sand:#fff7e8;--card:#fff;--mut:#5c6b62;--line:#dfe8df;--warn:#8a4b00}
@@ -43,7 +43,7 @@ footer{background:#10231b;color:#fff;padding:34px 18px}footer div{max-width:1120
 <p><button type="button" onclick="smsVerify()">Confirmer mon compte avec le code SMS</button></p>
 <p><button onclick="login()" data-i="magic">Recevoir mon lien de connexion</button></p></div>
 <div id="userBox" class="hidden"><p id="userInfo"></p><button class="alt" onclick="logout()" data-i="logout">Se déconnecter</button>
-<h3 data-i="mybook">Mes réservations</h3><div id="myBookings" class="grid"></div></div>
+<p id="myStars" class="price"></p><h3 data-i="mybook">Mes réservations</h3><div id="myBookings" class="grid"></div></div>
 <p id="authMsg" class="mut"></p></section>
 
 
@@ -221,10 +221,15 @@ async function loadBookings(){if(!user)return;var r=await sb.from("bravkilo_book
    if(dn.data&&dn.data.length){var w=dn.data[0];contact+=(contact?"<br>":"")+(lang==="en"?"Giver/sender (confidential): ":"Donneur/expéditeur (confidentiel) : ")+esc(w.full_name)+" · "+esc(w.phone)+" · "+esc(w.city)+(w.id_ref_private?" · "+esc(w.id_ref_private):"")}}
   var mine=b.listing_owner_id===user.id;
   html+='<article class="card"><strong>'+esc(b.code)+'</strong> · '+esc(b.status)+'<p>'+esc(b.kg)+' kg · '+money(b.total)+' · commission '+money(b.commission)+'</p><p>'+esc(b.contents)+'</p>'+(contact?'<p>'+contact+'</p>':'<p class="mut">Contact masqué</p>')
-   +(mine&&b.status==="pending"?'<button onclick="setBooking(\''+b.id+'\',\'confirmed\')">Confirmer</button> <button class="warn" onclick="setBooking(\''+b.id+'\',\'rejected\')">Refuser</button>':'')+'</article>'}
+   +(mine&&b.status==="pending"?'<button onclick="setBooking(\''+b.id+'\',\'confirmed\')">Confirmer</button> <button class="warn" onclick="setBooking(\''+b.id+'\',\'rejected\')">Refuser</button>':'')
+   +(b.status==="confirmed"?'<button onclick="setBooking(\''+b.id+'\',\'completed\')">Service rendu / terminé</button>':'')
+   +(b.status==="completed"?'<div><p><strong>Notez le service :</strong></p>'+[1,2,3,4,5].map(function(n){return '<button onclick="rateBooking(\''+b.id+'\',\''+(mine?b.requester_id:b.listing_owner_id)+'\','+n+')">'+'★'.repeat(n)+'</button>'}).join(" ")+'<p id="rate-'+b.id+'"></p></div>':'')
+   +'</article>'}
  document.getElementById("myBookings").innerHTML=html||'<p class="mut">Aucune réservation.</p>'}
 async function setBooking(id,status){await sb.from("bravkilo_bookings").update({status:status}).eq("id",id);loadBookings()}
-initUser();load();
+async function rateBooking(bid,rated,stars){var r=await sb.from("bravkilo_ratings").insert({booking_id:bid,rater_id:user.id,rated_id:rated,stars:stars});var el=document.getElementById("rate-"+bid);if(el)el.textContent=r.error?("Note impossible : "+r.error.message):("Merci ! Note enregistrée : "+"★".repeat(stars));}
+async function showMyStars(){if(!user)return;var r=await sb.from("bravkilo_ratings").select("stars").eq("rated_id",user.id);var rows=r.data||[];if(!rows.length)return;var avg=rows.reduce(function(a,x){return a+x.stars},0)/rows.length;var el=document.getElementById("myStars");if(el)el.textContent="Votre crédibilité : "+"★".repeat(Math.round(avg))+" "+avg.toFixed(1)+"/5 ("+rows.length+" avis)";}
+initUser();load();setTimeout(showMyStars,1500);
 </script>
 <script>
 if ("serviceWorker" in navigator) {
