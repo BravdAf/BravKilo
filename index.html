@@ -34,8 +34,8 @@ footer{background:#10231b;color:#fff;padding:34px 18px}footer div{max-width:1120
 <p class="mut" data-i="acct">Connexion par lien magique, sans mot de passe. Aucune pièce d’identité, adresse domiciliaire ni localisation exacte n’est demandée ni publiée.</p>
 <div id="authBox"><label data-i="email">Courriel</label><input id="email" type="email" autocomplete="email">
 <label data-i="display">Nom affiché</label><input id="displayName" placeholder="Ex. Marie N.">
-<label data-i="side">Votre zone (détectée en temps réel à la création du compte)</label><select id="side" onchange="showZonePrice()"><option value="">Choisissez votre zone</option><option value="afrique">Afrique</option><option value="canada">Canada</option><option value="usa">États-Unis</option><option value="ameriques">Reste des Amériques</option></select>
-<p id="zonePrice" class="price"></p><p><button type="button" onclick="geoAccount()">📍 Détecter ma zone en temps réel</button> <span id="geoAcctMsg"></span></p>
+<label data-i="side">Votre zone (détectée en temps réel à la création du compte)</label><select id="side" onchange="showZonePrice()"><option value="">Choisissez votre zone</option><option value="afrique">Afrique</option><option value="canada">Canada</option></select>
+<p id="zonePrice" class="price"></p><div id="packBox" style="display:none"><label>Ou voyages validés (1 à 10, valables 1 an)</label><select id="packN" onchange="showZonePrice()"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select><p id="packPrice" class="price"></p></div><p><button type="button" onclick="geoAccount()">📍 Détecter ma zone en temps réel</button> <span id="geoAcctMsg"></span></p>
 <label>Téléphone mobile (confirmation par SMS)</label><input id="phoneAcct" type="tel" autocomplete="tel" placeholder="+1 819 555 1234">
 <p><button type="button" onclick="smsLogin()">Recevoir mon code SMS</button></p>
 <label>Code reçu par SMS</label><input id="smsCode" inputmode="numeric" autocomplete="one-time-code" placeholder="123456">
@@ -321,6 +321,9 @@ var BK_PRICES={afrique:"1,20 $/mois",canada:"2,50 $/mois",usa:"3,00 $ US/mois",a
 function showZonePrice(){
  var side=document.getElementById("side").value;
  document.getElementById("zonePrice").textContent="Votre prix : "+BK_PRICES[side]+" après 1 mois gratuit.";
+ var per=side==="canada"?2:1.5, n=Number(document.getElementById("packN").value||1);
+ document.getElementById("packBox").style.display="block";
+ document.getElementById("packPrice").textContent=n+" voyage(s) validé(s) : "+(n*per).toFixed(2).replace(".",",")+" $ ("+per.toFixed(2).replace(".",",")+" $/voyage, valables 1 an).";
 }
 </script>
 </body></html>
