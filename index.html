@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="bravkilo-version" content="2026-12-22-2225"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="logo.png"><meta name="theme-color" content="#087f5b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="BravKilo">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="bravkilo-version" content="2026-12-23-1936"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="logo.png"><meta name="theme-color" content="#087f5b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="BravKilo">
 <title>BravKilo — Kilos voyageurs Amériques ↔ Afrique</title><meta name="description" content="Voyageurs Amériques vers Afrique et Afrique vers Amériques avec kilos disponibles, courrier et colis express inspectés dans les deux sens.">
 <style>
 :root{--ink:#17201b;--green:#087f5b;--lime:#b7e26b;--sand:#fff7e8;--card:#fff;--mut:#5c6b62;--line:#dfe8df;--warn:#8a4b00}
@@ -43,7 +43,7 @@ footer{background:#10231b;color:#fff;padding:34px 18px}footer div{max-width:1120
 <p><button type="button" onclick="smsVerify()">Confirmer mon compte avec le code SMS</button></p>
 <p><button onclick="login()" data-i="magic">Recevoir mon lien de connexion</button></p></div>
 <div id="userBox" class="hidden"><p id="userInfo"></p><button class="alt" onclick="logout()" data-i="logout">Se déconnecter</button>
-<p id="myStars" class="price"></p><h3 data-i="mybook">Mes réservations</h3><div id="myBookings" class="grid"></div></div>
+<p id="myStars" class="price"></p><h3 data-i="mybook">Mes réservations</h3><div class="card"><h3>Suivi du colis — scanner / saisir le code</h3><p class="mut">Scannez le QR du colis à chaque étape, ou saisissez le code de suivi. Seules les deux parties de la réservation peuvent avancer le statut.</p><p><input id="trackInput" placeholder="BK-XXXXXXXX" style="text-transform:uppercase"> <button onclick="scanTrack()">📷 Scanner le QR</button> <button onclick="advanceByCode(document.getElementById('trackInput').value)">Valider l'étape suivante</button></p><video id="trackVideo" class="hidden" style="width:100%;max-width:360px;border-radius:12px" playsinline></video><p id="trackMsg" class="mut"></p></div><div id="myBookings" class="grid"></div></div>
 <p id="authMsg" class="mut"></p></section>
 
 
@@ -131,6 +131,7 @@ footer{background:#10231b;color:#fff;padding:34px 18px}footer div{max-width:1120
 <footer><div><strong>BravKilo</strong> — <span data-i="foot">Un produit BravdAF Inc. Amériques ↔ Afrique, tous pays, dans les deux sens.</span><br><a href="admin.html" style="color:#b7e26b">Admin</a></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script>
 var SB_URL="https://pfpjeouewvuvfaedoafx.supabase.co";
 var SB_KEY="sb_publishable_vvBk57JKujLiuS8TNt0plw_m5-ubQjQ";
@@ -209,6 +210,40 @@ async function submitBooking(){if(!needLogin()||!selected)return;var kg=Number(d
  var r=await sb.rpc("bravkilo_create_booking_with_parties",{p_booking:row,p_receiver:recv,p_donor:donor});
  document.getElementById("bookMsg").textContent=r.error?r.error.message:((lang==="en"?"Booking sent. Code: ":"Réservation envoyée. Code : ")+r.data.code+" — "+(lang==="en"?"contact revealed after confirmation.":"contact révélé après confirmation."));
  if(!r.error)loadBookings()}
+
+var TRACK_STEPS=[["reserved","Réservé","Booked"],["handed_over","Remis au voyageur","Handed to traveller"],["in_flight","En vol","In flight"],["arrived","Arrivé","Arrived"],["delivered","Livré","Delivered"]];
+function trackCodeOf(b){return b.tracking_code||("BK-"+String(b.code||b.id).replace(/[^A-Za-z0-9]/g,"").slice(0,8).toUpperCase())}
+function qrSvg(text){try{var q=qrcode(0,"M");q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:8,scalable:true})}catch(e){return ""}}
+async function trackEvents(bid){var r=await sb.from("bravkilo_tracking_events").select("*").eq("booking_id",bid).order("created_at");return r.data||[]}
+function trackHtml(b,evs){var code=trackCodeOf(b);var done={};evs.forEach(function(e){done[e.step]=e.created_at});
+ var steps=TRACK_STEPS.map(function(st){var at=done[st[0]];return '<li>'+(at?"✅":"⬜")+' <strong>'+(lang==="en"?st[2]:st[1])+'</strong>'+(at?' — '+new Date(at).toLocaleString(lang==="en"?"en-CA":"fr-CA"):'')+'</li>'}).join("");
+ var next=TRACK_STEPS.find(function(st){return !done[st[0]]});
+ return '<div class="card"><h4>'+(lang==="en"?"Parcel tracking":"Suivi du colis")+' — '+esc(code)+'</h4><div style="width:160px;max-width:60%">'+qrSvg("BKTRACK:"+code)+'</div><ol>'+steps+'</ol>'
+ +(next?'<button onclick="advanceTracking(\''+b.id+'\',\''+next[0]+'\')">'+(lang==="en"?"Mark: ":"Marquer : ")+(lang==="en"?next[2]:next[1])+'</button>':'<p><strong>'+(lang==="en"?"Delivered. Thank you!":"Livré. Merci !")+'</strong></p>')+'</div>'}
+async function advanceTracking(bid,step){var r=await sb.from("bravkilo_tracking_events").insert({booking_id:bid,step:step,actor_id:user.id});
+ if(r.error){alert((lang==="en"?"Tracking update refused: ":"Suivi refusé : ")+r.error.message);return}
+ if(step==="delivered"){await sb.from("bravkilo_bookings").update({status:"completed"}).eq("id",bid)}
+ loadBookings()}
+async function advanceByCode(raw){var code=String(raw||"").trim().toUpperCase().replace(/^BKTRACK:/,"");var msg=document.getElementById("trackMsg");
+ if(!code){msg.textContent="Saisissez ou scannez un code de suivi.";return}
+ var r=await sb.from("bravkilo_bookings").select("*");var rows=r.data||[];
+ var b=rows.find(function(x){return trackCodeOf(x)===code||String(x.code||"").toUpperCase()===code});
+ if(!b){msg.textContent="Code introuvable ou réservation qui ne vous concerne pas.";return}
+ if(b.status!=="confirmed"&&b.status!=="completed"){msg.textContent="Réservation non confirmée : suivi pas encore actif.";return}
+ var evs=await trackEvents(b.id);var done={};evs.forEach(function(e){done[e.step]=1});
+ var next=TRACK_STEPS.find(function(st){return !done[st[0]]});
+ if(!next){msg.textContent="Colis déjà livré.";return}
+ msg.textContent="Étape validée : "+next[1]+" ("+code+")";advanceTracking(b.id,next[0])}
+async function scanTrack(){var msg=document.getElementById("trackMsg"),v=document.getElementById("trackVideo");
+ if(!("BarcodeDetector" in window)||!navigator.mediaDevices){msg.textContent="Caméra non disponible ici : saisissez le code de suivi manuellement.";return}
+ try{var stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});v.srcObject=stream;v.classList.remove("hidden");await v.play();
+  var det=new BarcodeDetector({formats:["qr_code"]});var tries=0;
+  var iv=setInterval(async function(){tries++;try{var codes=await det.detect(v);
+   if(codes.length){clearInterval(iv);stream.getTracks().forEach(function(t){t.stop()});v.classList.add("hidden");
+    document.getElementById("trackInput").value=codes[0].rawValue;advanceByCode(codes[0].rawValue)}}
+   catch(e){}
+   if(tries>60){clearInterval(iv);stream.getTracks().forEach(function(t){t.stop()});v.classList.add("hidden");msg.textContent="Aucun QR détecté : saisissez le code manuellement."}},500);
+ }catch(e){msg.textContent="Caméra refusée ou indisponible : saisissez le code manuellement."}}
 async function loadBookings(){if(!user)return;var r=await sb.from("bravkilo_bookings").select("*").order("created_at",{ascending:false});
  var rows=r.data||[];var html="";
  for(var i=0;i<rows.length;i++){var b=rows[i],contact="";
@@ -219,8 +254,9 @@ async function loadBookings(){if(!user)return;var r=await sb.from("bravkilo_book
    if(rv.data&&rv.data.length){var z=rv.data[0];contact+=(contact?"<br>":"")+(lang==="en"?"Receiver (confidential): ":"Receveur (confidentiel) : ")+esc(z.full_name)+" · "+esc(z.phone)+" · "+esc(z.city)+(z.id_ref_private?" · "+esc(z.id_ref_private):"")}
    var dn=await sb.from("bravkilo_donors").select("*").or("booking_id.eq."+b.id+(b.request_id?",request_id.eq."+b.request_id:""));
    if(dn.data&&dn.data.length){var w=dn.data[0];contact+=(contact?"<br>":"")+(lang==="en"?"Giver/sender (confidential): ":"Donneur/expéditeur (confidentiel) : ")+esc(w.full_name)+" · "+esc(w.phone)+" · "+esc(w.city)+(w.id_ref_private?" · "+esc(w.id_ref_private):"")}}
-  var mine=b.listing_owner_id===user.id;
-  html+='<article class="card"><strong>'+esc(b.code)+'</strong> · '+esc(b.status)+'<p>'+esc(b.kg)+' kg · '+money(b.total)+' · commission '+money(b.commission)+'</p><p>'+esc(b.contents)+'</p>'+(contact?'<p>'+contact+'</p>':'<p class="mut">Contact masqué</p>')
+  var mine=b.listing_owner_id===user.id;var track='';
+  if(b.status==='confirmed'||b.status==='completed'){var evs=await trackEvents(b.id);if(!evs.length){await sb.from('bravkilo_tracking_events').insert({booking_id:b.id,step:'reserved',actor_id:user.id});evs=await trackEvents(b.id)}track=trackHtml(b,evs)}
+  html+='<article class="card"><strong>'+esc(b.code)+'</strong> · '+esc(b.status)+'<p>'+esc(b.kg)+' kg · '+money(b.total)+' · commission '+money(b.commission)+'</p><p>'+esc(b.contents)+'</p>'+(contact?'<p>'+contact+'</p>':'<p class="mut">Contact masqué</p>')+track
    +(mine&&b.status==="pending"?'<button onclick="setBooking(\''+b.id+'\',\'confirmed\')">Confirmer</button> <button class="warn" onclick="setBooking(\''+b.id+'\',\'rejected\')">Refuser</button>':'')
    +(b.status==="confirmed"?'<button onclick="setBooking(\''+b.id+'\',\'completed\')">Service rendu / terminé</button>':'')
    +(b.status==="completed"?'<div><p><strong>Notez le service :</strong></p>'+[1,2,3,4,5].map(function(n){return '<button onclick="rateBooking(\''+b.id+'\',\''+(mine?b.requester_id:b.listing_owner_id)+'\','+n+')">'+'★'.repeat(n)+'</button>'}).join(" ")+'<p id="rate-'+b.id+'"></p></div>':'')
