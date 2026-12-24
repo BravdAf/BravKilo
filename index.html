@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="bravkilo-version" content="2026-12-23-1952"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="logo.png"><meta name="theme-color" content="#087f5b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="BravKilo">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="bravkilo-version" content="2026-12-23-1957"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="logo.png"><meta name="theme-color" content="#087f5b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="BravKilo">
 <title>BravKilo — Kilos voyageurs Amériques ↔ Afrique</title><meta name="description" content="Voyageurs Amériques vers Afrique et Afrique vers Amériques avec kilos disponibles, courrier et colis express inspectés dans les deux sens.">
 <style>
 :root{--ink:#17201b;--green:#087f5b;--lime:#b7e26b;--sand:#fff7e8;--card:#fff;--mut:#5c6b62;--line:#dfe8df;--warn:#8a4b00}
@@ -54,7 +54,7 @@ footer{background:#10231b;color:#fff;padding:34px 18px}footer div{max-width:1120
 <h3 data-i="requests">Expéditeurs — demandes de colis</h3><div id="requests" class="grid"></div></section>
 
 <section id="publier"><h2 data-i="publish">Publier une annonce</h2>
-<div class="tabs"><button onclick="showForm('trip')" data-i="iamtrav">Je voyage, j’ai des kilos</button><button class="alt" onclick="showForm('request')" data-i="iamsend">J’envoie un colis</button></div>
+<div class="tabs"><button type="button" id="tabTrip" onclick="showForm('trip')" data-i="iamtrav">Je voyage, j’ai des kilos</button><button type="button" id="tabRequest" class="alt" onclick="showForm('request')" data-i="iamsend">J’envoie un colis</button></div>
 
 <form id="tripForm" class="card" onsubmit="publishTrip(event)">
 <label data-i="direction">Sens du trajet</label><select name="direction" required><option value="canada-afrique">Amériques → Afrique</option><option value="afrique-canada">Afrique → Amériques</option></select>
@@ -129,6 +129,7 @@ footer{background:#10231b;color:#fff;padding:34px 18px}footer div{max-width:1120
 </main>
 <footer><div><strong>BravKilo</strong> — <span data-i="foot">Un produit BravdAF Inc. Amériques ↔ Afrique, tous pays, dans les deux sens.</span><br><a href="admin.html" style="color:#b7e26b">Admin</a></div></footer>
 
+<script>function showForm(k){var t=document.getElementById("tripForm"),r=document.getElementById("requestForm");if(!t||!r)return;t.classList.toggle("hidden",k!=="trip");r.classList.toggle("hidden",k!=="request");var a=document.getElementById("tabTrip"),b=document.getElementById("tabRequest");if(a)a.classList.toggle("alt",k!=="trip");if(b)b.classList.toggle("alt",k!=="request");(k==="trip"?t:r).scrollIntoView({behavior:"smooth",block:"start"})}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script>
@@ -165,7 +166,7 @@ function match(x){var f=document.getElementById("fFrom").value.toLowerCase(),d=d
 function render(){var t=trips.filter(match),r=requests.filter(match);
  document.getElementById("trips").innerHTML=t.length?t.map(function(x){return '<article class="card"><span class="badge">'+dirLabel(x)+'</span><h3>'+esc(x.from_city)+' → '+esc(x.to_city)+', '+esc(x.to_country)+'</h3><p class="price">'+esc(x.kg_available)+' kg · '+money(x.price_per_kg)+'/kg</p><p>'+esc(x.depart_date)+(x.airline?' · '+esc(x.airline):'')+'</p><p class="mut">'+esc(x.display_name)+' · '+(lang==="en"?"contact masked":"contact masqué")+'</p><p>'+esc(x.categories||"")+'</p><p>'+esc(x.notes||"")+'</p><button onclick="openBooking(\'trip\',\''+x.id+'\')">'+(lang==="en"?"Book kilos":"Réserver des kilos")+'</button></article>'}).join(""):'<p class="mut">'+(lang==="en"?"No traveller listing yet.":"Aucune annonce voyageur pour le moment.")+'</p>';
  document.getElementById("requests").innerHTML=r.length?r.map(function(x){return '<article class="card"><span class="badge">'+dirLabel(x)+'</span><h3>'+esc(x.from_city)+' → '+esc(x.to_city)+', '+esc(x.to_country)+'</h3><p class="price">'+esc(x.kg_needed)+' kg'+(x.budget_per_kg?' · '+money(x.budget_per_kg)+'/kg':'')+'</p><p>'+esc(x.contents)+'</p><p class="mut">'+esc(x.display_name)+' · '+(lang==="en"?"contact masked":"contact masqué")+'</p><button onclick="openBooking(\'request\',\''+x.id+'\')">'+(lang==="en"?"Offer kilos":"Proposer des kilos")+'</button></article>'}).join(""):'<p class="mut">'+(lang==="en"?"No sender request yet.":"Aucune demande expéditeur pour le moment.")+'</p>'}
-function showForm(k){document.getElementById("tripForm").classList.toggle("hidden",k!=="trip");document.getElementById("requestForm").classList.toggle("hidden",k!=="request")}
+function showForm(k){var t=document.getElementById("tripForm"),r=document.getElementById("requestForm");t.classList.toggle("hidden",k!=="trip");r.classList.toggle("hidden",k!=="request");document.getElementById("tabTrip").classList.toggle("alt",k!=="trip");document.getElementById("tabRequest").classList.toggle("alt",k!=="request");(k==="trip"?t:r).scrollIntoView({behavior:"smooth",block:"start"})}
 function formData(id){var o={};new FormData(document.getElementById(id)).forEach(function(v,k){o[k]=v===""?null:v});return o}
 async function saveContact(type,id,phone){await sb.from("bravkilo_contacts").upsert({owner_id:user.id,listing_type:type,listing_id:id,phone:phone,email:user.email},{onConflict:"owner_id,listing_type,listing_id"})}
 async function publishTrip(e){e.preventDefault();if(!window._polOk){requirePolicy(function(){window._polOk=true;publishTrip(e);});return;}window._polOk=false;if(!needLogin())return;var o=formData("tripForm"),phone=o.phone;delete o.phone;
