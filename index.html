@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="bravkilo-version" content="2026-12-25-1251"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="logo.png"><meta name="theme-color" content="#087f5b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="BravKilo">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="bravkilo-version" content="2026-12-25-1411"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="logo.png"><meta name="theme-color" content="#087f5b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="BravKilo">
 <title>BravKilo — Kilos voyageurs Amériques ↔ Afrique</title><meta name="description" content="Voyageurs Amériques vers Afrique et Afrique vers Amériques avec kilos disponibles, courrier et colis express inspectés dans les deux sens.">
 <style>
 :root{--ink:#17201b;--green:#087f5b;--lime:#b7e26b;--sand:#fff7e8;--card:#fff;--mut:#5c6b62;--line:#dfe8df;--warn:#8a4b00}
@@ -212,19 +212,30 @@ async function submitBooking(){if(!needLogin()||!selected)return;var kg=Number(d
  if(!r.error)loadBookings()}
 
 var TRACK_STEPS=[["reserved","Réservé","Booked"],["handed_over","Remis au voyageur","Handed to traveller"],["in_flight","En vol","In flight"],["arrived","Arrivé","Arrived"],["delivered","Livré","Delivered"]];
+function parseTrackCode(raw){var t=String(raw||"").trim();if(!t)return "";
+ try{var u=new URL(t);var q=u.searchParams.get("suivi");if(q)t=q}catch(e){}
+ var m=t.toUpperCase().match(/BK-[A-Z0-9]+/);if(m)return m[0];
+ return t.toUpperCase().replace(/^BKTRACK:/,"").trim()}
+function handleSuiviParam(){try{var code=parseTrackCode(new URLSearchParams(location.search).get("suivi")||"");if(!code)return;
+ var inp=document.getElementById("trackInput"),msg=document.getElementById("trackMsg"),auth=document.getElementById("authMsg");
+ if(inp)inp.value=code;
+ var txt=(lang==="en"?"Tracking code received: ":"Code de suivi reçu : ")+code+(lang==="en"?". Sign in, then tap \u201cValider l\u2019étape suivante\u201d in My bookings.":". Connectez-vous, puis touchez « Valider l\u2019étape suivante » dans Mes réservations.");
+ if(msg)msg.textContent=txt; if(auth)auth.textContent=txt;
+ var sec=document.getElementById("compte");if(sec)setTimeout(function(){sec.scrollIntoView({behavior:"smooth"})},300);
+ }catch(e){}}
 function trackCodeOf(b){return b.tracking_code||("BK-"+String(b.code||b.id).replace(/[^A-Za-z0-9]/g,"").slice(0,8).toUpperCase())}
 function qrSvg(text){try{var q=qrcode(0,"M");q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:8,scalable:true})}catch(e){return ""}}
 async function trackEvents(bid){var r=await sb.from("bravkilo_tracking_events").select("*").eq("booking_id",bid).order("created_at");return r.data||[]}
 function trackHtml(b,evs){var code=trackCodeOf(b);var done={};evs.forEach(function(e){done[e.step]=e.created_at});
  var steps=TRACK_STEPS.map(function(st){var at=done[st[0]];return '<li>'+(at?"✅":"⬜")+' <strong>'+(lang==="en"?st[2]:st[1])+'</strong>'+(at?' — '+new Date(at).toLocaleString(lang==="en"?"en-CA":"fr-CA"):'')+'</li>'}).join("");
  var next=TRACK_STEPS.find(function(st){return !done[st[0]]});
- return '<div class="card"><h4>'+(lang==="en"?"Parcel tracking":"Suivi du colis")+' — '+esc(code)+'</h4><div style="width:160px;max-width:60%">'+qrSvg("BKTRACK:"+code)+'</div><ol>'+steps+'</ol>'
+ return '<div class="card"><h4>'+(lang==="en"?"Parcel tracking":"Suivi du colis")+' — '+esc(code)+'</h4><div style="width:160px;max-width:60%">'+qrSvg("https://bravkilo.bravdaf.com/?suivi="+encodeURIComponent(code))+'</div><ol>'+steps+'</ol>'
  +(next?'<button onclick="advanceTracking(\''+b.id+'\',\''+next[0]+'\')">'+(lang==="en"?"Mark: ":"Marquer : ")+(lang==="en"?next[2]:next[1])+'</button>':'<p><strong>'+(lang==="en"?"Delivered. Thank you!":"Livré. Merci !")+'</strong></p>')+'</div>'}
 async function advanceTracking(bid,step){var r=await sb.from("bravkilo_tracking_events").insert({booking_id:bid,step:step,actor_id:user.id});
  if(r.error){alert((lang==="en"?"Tracking update refused: ":"Suivi refusé : ")+r.error.message);return}
  if(step==="delivered"){await sb.from("bravkilo_bookings").update({status:"completed"}).eq("id",bid)}
  loadBookings()}
-async function advanceByCode(raw){var code=String(raw||"").trim().toUpperCase().replace(/^BKTRACK:/,"");var msg=document.getElementById("trackMsg");
+async function advanceByCode(raw){var code=parseTrackCode(raw);var inp=document.getElementById("trackInput");if(inp&&code)inp.value=code;var msg=document.getElementById("trackMsg");
  if(!code){msg.textContent="Saisissez ou scannez un code de suivi.";return}
  var r=await sb.from("bravkilo_bookings").select("*");var rows=r.data||[];
  var b=rows.find(function(x){return trackCodeOf(x)===code||String(x.code||"").toUpperCase()===code});
@@ -240,7 +251,7 @@ async function scanTrack(){var msg=document.getElementById("trackMsg"),v=documen
   var det=new BarcodeDetector({formats:["qr_code"]});var tries=0;
   var iv=setInterval(async function(){tries++;try{var codes=await det.detect(v);
    if(codes.length){clearInterval(iv);stream.getTracks().forEach(function(t){t.stop()});v.classList.add("hidden");
-    document.getElementById("trackInput").value=codes[0].rawValue;advanceByCode(codes[0].rawValue)}}
+    document.getElementById("trackInput").value=parseTrackCode(codes[0].rawValue);advanceByCode(codes[0].rawValue)}}
    catch(e){}
    if(tries>60){clearInterval(iv);stream.getTracks().forEach(function(t){t.stop()});v.classList.add("hidden");msg.textContent="Aucun QR détecté : saisissez le code manuellement."}},500);
  }catch(e){msg.textContent="Caméra refusée ou indisponible : saisissez le code manuellement."}}
@@ -265,7 +276,7 @@ async function loadBookings(){if(!user)return;var r=await sb.from("bravkilo_book
 async function setBooking(id,status){await sb.from("bravkilo_bookings").update({status:status}).eq("id",id);loadBookings()}
 async function rateBooking(bid,rated,stars){var r=await sb.from("bravkilo_ratings").insert({booking_id:bid,rater_id:user.id,rated_id:rated,stars:stars});var el=document.getElementById("rate-"+bid);if(el)el.textContent=r.error?("Note impossible : "+r.error.message):("Merci ! Note enregistrée : "+"★".repeat(stars));}
 async function showMyStars(){if(!user)return;var r=await sb.from("bravkilo_ratings").select("stars").eq("rated_id",user.id);var rows=r.data||[];if(!rows.length)return;var avg=rows.reduce(function(a,x){return a+x.stars},0)/rows.length;var el=document.getElementById("myStars");if(el)el.textContent="Votre crédibilité : "+"★".repeat(Math.round(avg))+" "+avg.toFixed(1)+"/5 ("+rows.length+" avis)";}
-initUser();load();setTimeout(showMyStars,1500);
+handleSuiviParam();initUser();load();setTimeout(showMyStars,1500);
 </script>
 <script>
 if ("serviceWorker" in navigator) {
